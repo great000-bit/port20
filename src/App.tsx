@@ -9,6 +9,7 @@ import { lazy } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { ThemeProvider } from "./context/ThemeContext";
+import ScrollToTop from "./components/ScrollToTop";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -52,6 +53,7 @@ const App = () => {
             <SpeedInsights />
             <Sonner />
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+              <ScrollToTop />
               <Suspense fallback={
                 <div role="status" aria-label="Loading content" style={{
                   position: "fixed", inset: 0, background: "#000",
