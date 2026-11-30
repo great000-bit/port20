@@ -10,7 +10,23 @@ const oakConstructionPages = Array.from(
   (_, index) => `/branding/oak-construction/oak-construction-${String(index + 1).padStart(2, "0")}.jpg`
 );
 
+const pristcleanPages = Array.from(
+  { length: 10 },
+  (_, index) => `/branding/pristclean/pristclean-${String(index + 1).padStart(2, "0")}.jpg`
+);
+
 const BRANDS = [
+  {
+    id: "pristclean",
+    name: "Pristclean Laundry Services",
+    type: "Laundry brand identity",
+    summary:
+      "A dependable, friendly identity for a laundry service built around careful washing, neat folding and on-time delivery.",
+    description:
+      "The mark combines a rounded hexagon, a washing drum, a water flow and a sparkle, paired with a vivid blue, fresh green and deep navy palette. The system extends to social media, business cards, signage and campaign ads.",
+    cover: "/branding/pristclean/pristclean-cover.jpg",
+    pages: pristcleanPages,
+  },
   {
     id: "stryvon",
     name: "Stryvon",
