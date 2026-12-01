@@ -49,7 +49,7 @@ export default function RateCard() {
         .gx-rc-switch-btn:hover { color: var(--fg); }
         .gx-rc-switch-btn.gx-active { background: var(--accent); color: #fff; }
 
-        .gx-rc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+        .gx-rc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
         .gx-rc-card { position: relative; display: flex; flex-direction: column; border-radius: 26px; border: 1px solid var(--card-border); background: linear-gradient(180deg, rgba(255,255,255,.055) 0%, rgba(255,255,255,.015) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 60px rgba(0,0,0,.28); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; overflow: hidden; }
         [data-theme="light"] .gx-rc-card { background: var(--card-bg); box-shadow: 0 18px 44px rgba(17,17,17,.08); }
         .gx-rc-card:hover { transform: translateY(-6px); border-color: var(--accent-border); }

@@ -1,8 +1,28 @@
 [
   {
+    "id": "brand-identity",
+    "name": "Full Brand Identity",
+    "tagline": "A complete brand system",
+    "price": {
+      "NGN": "₦950,000",
+      "USD": "$650",
+      "INR": "₹62,900"
+    },
+    "features": [
+      "Logo with multiple variations",
+      "Colour palette and typography",
+      "Brand guidelines PDF",
+      "Social media kits",
+      "Platform graphics and thumbnails",
+      "Highlight icons",
+      "Other supporting brand assets"
+    ],
+    "featured": true
+  },
+  {
     "id": "branding",
-    "name": "Branding",
-    "tagline": "Complete brand identity",
+    "name": "Brand Starter",
+    "tagline": "Basic brand identity",
     "price": {
       "NGN": "₦250,000",
       "USD": "$170",
@@ -14,8 +34,7 @@
       "Brand guidelines PDF",
       "Business card design",
       "Social media kit"
-    ],
-    "featured": true
+    ]
   },
   {
     "id": "logo",
