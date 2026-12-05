@@ -59,6 +59,52 @@ const describeDevice = (ua) => {
   return `${device} · ${browser}`;
 };
 
+const NG_STATES = {
+  AB: "Abia", AD: "Adamawa", AK: "Akwa Ibom", AN: "Anambra", BA: "Bauchi", BY: "Bayelsa",
+  BE: "Benue", BO: "Borno", CR: "Cross River", DE: "Delta", EB: "Ebonyi", ED: "Edo",
+  EK: "Ekiti", EN: "Enugu", GO: "Gombe", IM: "Imo", JI: "Jigawa", KD: "Kaduna",
+  KN: "Kano", KT: "Katsina", KE: "Kebbi", KO: "Kogi", KW: "Kwara", LA: "Lagos",
+  NA: "Nasarawa", NI: "Niger", OG: "Ogun", ON: "Ondo", OS: "Osun", OY: "Oyo",
+  PL: "Plateau", RI: "Rivers", SO: "Sokoto", TA: "Taraba", YO: "Yobe", ZA: "Zamfara",
+};
+
+const US_STATES = {
+  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
+  CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia",
+  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas",
+  KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts",
+  MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
+  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico",
+  NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma",
+  OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+  TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
+  WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+};
+
+const regionName = (country, code) => {
+  if (!code) return "";
+  if (country === "NG") {
+    if (code === "FC") return "Federal Capital Territory";
+    return NG_STATES[code] ? `${NG_STATES[code]} State` : "";
+  }
+  if (country === "US") return US_STATES[code] || "";
+  return /^[A-Za-z]{2,3}$/.test(code) ? "" : code;
+};
+
+const countryName = (code) => {
+  if (!/^[A-Z]{2}$/.test(code)) return "";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) || code;
+  } catch {
+    return code;
+  }
+};
+
+const flagEmoji = (code) =>
+  /^[A-Z]{2}$/.test(code)
+    ? String.fromCodePoint(...[...code].map((c) => 127397 + c.charCodeAt(0)))
+    : "";
+
 export const getVisitor = (req) => {
   const userAgent = req.headers["user-agent"] || "";
   const forwarded = req.headers["x-forwarded-for"];
@@ -67,9 +113,11 @@ export const getVisitor = (req) => {
     req.headers["x-real-ip"] ||
     "Unknown";
   const city = decode(req.headers["x-vercel-ip-city"]);
-  const region = req.headers["x-vercel-ip-country-region"] || "";
-  const country = req.headers["x-vercel-ip-country"] || "";
-  const location = [city, region, country].filter(Boolean).join(", ") || "Unknown";
+  const region = String(req.headers["x-vercel-ip-country-region"] || "").toUpperCase();
+  const country = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
+  const place = [city, regionName(country, region), countryName(country)].filter(Boolean).join(", ");
+  const flag = flagEmoji(country);
+  const location = place ? `${place}${flag ? ` ${flag}` : ""}` : "Unknown";
   return { userAgent, ip, location, device: describeDevice(userAgent) };
 };
 
