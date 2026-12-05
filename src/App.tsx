@@ -10,6 +10,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { ThemeProvider } from "./context/ThemeContext";
 import ScrollToTop from "./components/ScrollToTop";
+import VisitNotifier from "./components/VisitNotifier";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -50,6 +51,7 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Analytics />
+            <VisitNotifier />
             <SpeedInsights />
             <Sonner />
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
