@@ -51,11 +51,11 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Analytics />
-            <VisitNotifier />
             <SpeedInsights />
             <Sonner />
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
               <ScrollToTop />
+              <VisitNotifier />
               <Suspense fallback={
                 <div role="status" aria-label="Loading content" style={{
                   position: "fixed", inset: 0, background: "#000",
