@@ -315,7 +315,7 @@ export default function Hero() {
               <TextReveal text="and digital experiences." delay={980}/>
             </h1>
             <p className="hero-subtitle">
-              Full-stack developer, UI/UX designer and graphic designer in Nigeria, creating accessible,
+              Full-stack developer, UI/UX designer, graphics and brand designer, and video editor, creating accessible,
               responsive, conversion-focused websites, apps and brands for businesses.
             </p>
             <div className="hero-desktop-actions">
@@ -350,7 +350,7 @@ export default function Hero() {
               and digital experiences.
             </p>
             <p className="hero-subtitle">
-              Full-stack developer, UI/UX designer and graphic designer in Nigeria, creating accessible,
+              Full-stack developer, UI/UX designer, graphics and brand designer, and video editor, creating accessible,
               responsive, conversion-focused websites, apps and brands for businesses.
             </p>
             <div className="hero-mobile-actions">
