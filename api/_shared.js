@@ -121,6 +121,18 @@ export const getVisitor = (req) => {
   return { userAgent, ip, location, device: describeDevice(userAgent) };
 };
 
+export const TIME_ZONE_NAME = "West Africa Time";
+
+export const languageName = (code) => {
+  const value = String(code || "").trim();
+  if (!value) return "";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "language" }).of(value) || value;
+  } catch {
+    return value;
+  }
+};
+
 export const nowInLagos = () =>
   new Date().toLocaleString("en-GB", {
     timeZone: "Africa/Lagos",
@@ -139,11 +151,11 @@ export const formatDuration = (totalSeconds) => {
 export const pageName = (path) => {
   if (path === "/" || path === "") return "Home";
   if (path === "/graphics") return "Graphics";
-  if (path === "/uiux") return "UI/UX";
+  if (path === "/uiux") return "User Interface and User Experience Design";
   if (path === "/motion") return "Motion";
-  if (path === "/cv") return "CV";
+  if (path === "/cv") return "Curriculum Vitae";
   const slug = (value) => value.replace(/-/g, " ");
-  if (path.startsWith("/uiux/")) return `UI/UX project: ${slug(path.slice(6))}`;
+  if (path.startsWith("/uiux/")) return `User Interface and User Experience project: ${slug(path.slice(6))}`;
   if (path.startsWith("/work/")) return `Case study: ${slug(path.slice(6))}`;
   return path;
 };

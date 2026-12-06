@@ -15,6 +15,7 @@ import {
   sendEmail,
   shell,
   statTiles,
+  TIME_ZONE_NAME,
 } from "./_shared.js";
 
 const asArray = (value, max) => (Array.isArray(value) ? value.slice(0, max) : []);
@@ -103,7 +104,7 @@ export default async function handler(req, res) {
   const html = shell({
     badge: "Visit summary",
     title: "Here's what your visitor did",
-    subtitle: `${time} (WAT)`,
+    subtitle: `${time} (${TIME_ZONE_NAME})`,
     location: visitor.location,
     blocksHtml: blocks,
   });
@@ -122,7 +123,7 @@ export default async function handler(req, res) {
     ...(actions.length ? ["", "Actions:", ...actions.map((a) => `- ${a}`)] : []),
     "",
     `Device: ${visitor.device}`,
-    `IP: ${visitor.ip}`,
+    `IP address: ${visitor.ip}`,
   ].join("\n");
 
   const ok = await sendEmail({
