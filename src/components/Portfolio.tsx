@@ -224,13 +224,6 @@ export default function Portfolio() {
 
         {/* Header */}
         <div style={{ marginBottom:48 }} data-aos="fade-up">
-          <span style={{
-            fontFamily:"Arial,sans-serif", fontSize:11, fontWeight:600,
-            letterSpacing:"0.2em", textTransform:"uppercase",
-            color:"var(--fg-ultra)", display:"block", marginBottom:16,
-          }}>
-            04 / Projects
-          </span>
           <h2 style={{
             fontFamily:"Geist,Arial,sans-serif", fontSize:"clamp(28px,3.5vw,42px)",
             fontWeight:400, color:"var(--fg)", letterSpacing:"-0.04em",

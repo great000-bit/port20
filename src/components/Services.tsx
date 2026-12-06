@@ -50,9 +50,6 @@ export default function Services() {
     <section id="services" className="section" style={{background:"var(--bg-2)"}} aria-label="Services offered by Great Emman-Wori">
       <div className="max-w-7xl mx-auto px-5">
         <div className="mb-14" data-aos="fade-up">
-          <span style={{fontFamily:"Arial,sans-serif",fontSize:11,fontWeight:600,letterSpacing:"0.18em",textTransform:"uppercase",color:"var(--fg-ultra)",display:"block",marginBottom:16}}>
-            03 / Services
-          </span>
           <h2 style={{fontFamily:"Geist,Arial,sans-serif",fontSize:"clamp(28px,3.5vw,42px)",fontWeight:400,color:"var(--fg)",letterSpacing:"-0.04em",margin:"0 0 12px 0"}}>
             What I Build
           </h2>

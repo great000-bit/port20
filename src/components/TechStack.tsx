@@ -81,13 +81,6 @@ export default function TechStack() {
 
         {/* Section label */}
         <div style={{ marginBottom:64 }} data-aos="fade-up">
-          <span style={{
-            fontFamily:"Arial,sans-serif", fontSize:11, fontWeight:600,
-            letterSpacing:"0.18em", textTransform:"uppercase",
-            color:"var(--fg-ultra)", display:"block", marginBottom:16,
-          }}>
-            02 / Skills
-          </span>
           <h2 style={{
             fontFamily:"Geist,Arial,sans-serif", fontSize:"clamp(28px,3.5vw,42px)",
             fontWeight:400, color:"var(--fg)", letterSpacing:"-0.04em", margin:0,

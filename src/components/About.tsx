@@ -217,7 +217,6 @@ export default function About() {
       <div className="about-wrap">
         {/* Eyebrow + heading */}
         <div data-aos="fade-up">
-          <span className="about-eyebrow">01 / About</span>
           <h2 className="about-heading">Founder Story</h2>
         </div>
 

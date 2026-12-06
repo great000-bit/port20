@@ -53,7 +53,6 @@ type Role = typeof ROLES[number];
 type ContactProps = { eyebrow?: string; heading?: string; sub?: string };
 
 export default function Contact({
-  eyebrow = "07 / Contact",
   heading = "Let's Build.",
   sub = "Clients, collaborators and creative partners, reach out.",
 }: ContactProps = {}) {
@@ -287,7 +286,6 @@ export default function Contact({
 
       <div className="contact-wrap">
         <div data-aos="fade-up">
-          <span className="contact-eyebrow">{eyebrow}</span>
           <h2 className="contact-heading">{heading}</h2>
           <p className="contact-sub">
             {sub}

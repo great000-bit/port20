@@ -120,7 +120,6 @@ export default function Experience() {
 
       <div className="exp-wrap">
         <div data-aos="fade-up">
-          <span className="exp-eyebrow">05 / Experience</span>
           <h2 className="exp-heading">Work Experience</h2>
         </div>
 

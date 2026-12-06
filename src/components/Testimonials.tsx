@@ -145,7 +145,6 @@ export default function Testimonials() {
       <div style={{maxWidth:1280, margin:"0 auto", padding:"0 clamp(24px,5vw,64px)"}}>
 
         <div style={{marginBottom:48}} data-aos="fade-up">
-          <span className="testi-eyebrow">06 / Testimonials</span>
           <h2 className="testi-heading">Client Testimonials</h2>
           <p className="testi-sub">Real feedback from people and brands I've worked with.</p>
         </div>
