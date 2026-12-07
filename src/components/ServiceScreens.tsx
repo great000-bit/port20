@@ -238,20 +238,22 @@ const LOOKS = [
   { src: "/services/xiv-look-3.webp", alt: "Model wearing an abstract print shirt" },
 ];
 
-function XivPage({ variant }: { variant: "desktop" | "tablet" | "phone" }) {
+type Variant = "desktop" | "tablet" | "phone";
+
+function XivPage({ variant, build = false }: { variant: Variant; build?: boolean }) {
   return (
-    <div className={`xv xv-${variant}`}>
+    <div className={`xv xv-${variant}${build ? " xv-build" : ""}`}>
       <header className="xv-nav">
         <div className="xv-l">
-          <span className="xv-burger" />
-          <nav className="xv-links">
+          <span className="xv-burger r1" />
+          <nav className="xv-links r2">
             <b>Home</b>
             <b>Collections</b>
             <b>New</b>
           </nav>
         </div>
-        <span className="xv-logo" />
-        <div className="xv-r">
+        <span className="xv-logo r3" />
+        <div className="xv-r r4">
           <span className="xv-circle xv-heart">
             <Heart />
           </span>
@@ -266,31 +268,31 @@ function XivPage({ variant }: { variant: "desktop" | "tablet" | "phone" }) {
           </span>
         </div>
       </header>
-      <div className="xv-cats">
+      <div className="xv-cats r5">
         <span>MEN</span>
         <span>WOMEN</span>
         <span>KIDS</span>
       </div>
-      <div className="xv-search">
+      <div className="xv-search r6">
         <Search />
         <em>Search</em>
       </div>
       <div className="xv-body">
         <div className="xv-copy">
-          <h5>
+          <h5 className="r7">
             NEW
             <br />
             COLLECTION
           </h5>
-          <p>
+          <p className="r8">
             Summer
             <br />
             2024
           </p>
         </div>
         <div className="xv-cards">
-          {LOOKS.map((l) => (
-            <figure key={l.src} className="xv-card">
+          {LOOKS.map((l, i) => (
+            <figure key={l.src} className={`xv-card r${9 + i}`}>
               <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
               <figcaption>
                 <small>Cotton T Shirt</small>
@@ -302,7 +304,7 @@ function XivPage({ variant }: { variant: "desktop" | "tablet" | "phone" }) {
           ))}
         </div>
         <div className="xv-foot">
-          <span className="xv-shop">
+          <span className="xv-shop r12">
             Go To Shop <Arrow />
           </span>
         </div>
@@ -317,7 +319,7 @@ function useFit(baseW: number) {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const set = () => setScale(Math.min(1.25, Math.max(0.3, el.clientWidth / baseW)));
+    const set = () => setScale(Math.min(1.1, Math.max(0.35, el.clientWidth / baseW)));
     set();
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(set);
@@ -327,60 +329,113 @@ function useFit(baseW: number) {
   return [ref, scale] as const;
 }
 
-const COMP_W = 900;
-const COMP_H = 440;
+const COMP_W = 640;
+const COMP_H = 520;
+const VARIANTS: Variant[] = ["desktop", "tablet", "phone"];
+const LABELS: Record<Variant, string> = { desktop: "Desktop", tablet: "Tablet", phone: "Mobile" };
+const PAGE_SCALE: Record<Variant, number> = { desktop: 0.576, tablet: 0.4297, phone: 0.59 };
+const BUILD_MS = 10500;
+
+/* cursor waypoints: [seconds, left %, top %] */
+const CURSOR: Record<Variant, number[][]> = {
+  desktop: [[0, 6, 96], [0.3, 10, 9], [0.75, 50, 9], [1, 90, 9], [1.6, 8, 22], [2.2, 18, 31], [2.9, 22, 58], [3.7, 12, 70], [4.4, 60, 60], [5, 82, 60], [6.4, 14, 82], [8, 96, 96]],
+  tablet: [[0, 6, 96], [0.3, 30, 6], [0.75, 50, 6], [1, 90, 6], [1.6, 12, 15], [2.2, 30, 22], [2.9, 30, 40], [3.7, 14, 51], [4.4, 28, 67], [5, 72, 67], [6.4, 20, 88], [8, 96, 96]],
+  phone: [[0, 6, 96], [0.3, 12, 9], [0.75, 50, 9], [1, 88, 9], [1.6, 14, 18], [2.2, 40, 24], [2.9, 45, 38], [3.7, 20, 47], [4.4, 25, 64], [5, 60, 64], [5.6, 92, 64], [6.4, 30, 86], [8, 96, 96]],
+};
+
+const cursorKeyframes = () =>
+  VARIANTS.map((v) => {
+    const frames = CURSOR[v]
+      .map(([t, x, y]) => `${(t / 10) * 100}%{left:${x}%;top:${y}%;opacity:1}`)
+      .join("");
+    return `@keyframes cur-${v}{${frames}9.5%{opacity:1}100%{left:96%;top:96%;opacity:0}}`;
+  }).join("");
+
+function Cursor({ variant }: { variant: Variant }) {
+  return (
+    <div className="dv-cursor" style={{ animationName: `cur-${variant}` }} aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M2 1l11 5.2-4.6 1.4L6.8 12.5z" fill="#fff" stroke="#18a0fb" strokeWidth="1.2" strokeLinejoin="round" />
+      </svg>
+      <span>Emman</span>
+    </div>
+  );
+}
+
+function Device({ variant }: { variant: Variant }) {
+  const screen = (
+    <>
+      <div className="dv-scale" style={{ transform: `scale(${PAGE_SCALE[variant]})` }}>
+        <XivPage variant={variant} build />
+      </div>
+      <Cursor variant={variant} />
+    </>
+  );
+  if (variant === "desktop")
+    return (
+      <div className="dv-mon">
+        <div className="dv-mon-bezel">
+          <div className="dv-mon-screen dv-screen">{screen}</div>
+        </div>
+        <div className="dv-mon-neck" />
+        <div className="dv-mon-base" />
+      </div>
+    );
+  if (variant === "tablet")
+    return (
+      <div className="dv-pad">
+        <i className="dv-cam" />
+        <div className="dv-pad-screen dv-screen">{screen}</div>
+      </div>
+    );
+  return (
+    <div className="dv-phone">
+      <i className="dv-b dv-b1" />
+      <i className="dv-b dv-b2" />
+      <i className="dv-b dv-b3" />
+      <i className="dv-b dv-b4" />
+      <div className="dv-phone-bezel">
+        <div className="dv-phone-screen dv-screen">
+          {screen}
+          <span className="dv-time">9:41</span>
+          <span className="dv-batt" />
+          <span className="dv-island" />
+          <span className="dv-home" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function DesignScreen() {
   const [liveRef, live] = useLive<HTMLDivElement>();
   const [fitRef, scale] = useFit(COMP_W);
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (!live || prefersReduced()) return;
+    const id = window.setTimeout(() => setIdx((i) => (i + 1) % VARIANTS.length), BUILD_MS);
+    return () => window.clearTimeout(id);
+  }, [live, idx]);
+  const variant = VARIANTS[idx];
+
   return (
     <div ref={liveRef} className="svc-win svc-dev-win" data-live={live}>
       <div className="svc-bar">
         <i />
         <i />
         <i />
-        <span>XIV QR · Fashion Store UI · Desktop, Tablet, Mobile</span>
+        <div className="svc-tabs">
+          {VARIANTS.map((v) => (
+            <span key={v} className={v === variant ? "on" : ""}>
+              {LABELS[v]}
+            </span>
+          ))}
+        </div>
       </div>
-      <div ref={fitRef} className="dv-fit" style={{ height: COMP_H * scale + 48 }} role="img" aria-label="XIV QR fashion store UI on desktop, tablet and iPhone">
+      <div ref={fitRef} className="dv-fit" style={{ height: COMP_H * scale + 32 }} role="img" aria-label="XIV QR fashion store hero being designed on desktop, tablet and mobile">
         <div className="dv-comp" style={{ width: COMP_W, height: COMP_H, transform: `scale(${scale})`, left: `calc(50% - ${(COMP_W / 2) * scale}px)` }}>
-          {/* desktop monitor */}
-          <div className="dv-mon">
-            <div className="dv-mon-bezel">
-              <div className="dv-mon-screen">
-                <div className="dv-scale" style={{ transform: "scale(.546)" }}>
-                  <XivPage variant="desktop" />
-                </div>
-              </div>
-            </div>
-            <div className="dv-mon-neck" />
-            <div className="dv-mon-base" />
-          </div>
-          {/* tablet */}
-          <div className="dv-pad">
-            <i className="dv-cam" />
-            <div className="dv-pad-screen">
-              <div className="dv-scale" style={{ transform: "scale(.21875)" }}>
-                <XivPage variant="tablet" />
-              </div>
-            </div>
-          </div>
-          {/* iPhone */}
-          <div className="dv-phone">
-            <i className="dv-b dv-b1" />
-            <i className="dv-b dv-b2" />
-            <i className="dv-b dv-b3" />
-            <i className="dv-b dv-b4" />
-            <div className="dv-phone-bezel">
-              <div className="dv-phone-screen">
-                <div className="dv-scale" style={{ transform: "scale(.33333)" }}>
-                  <XivPage variant="phone" />
-                </div>
-                <span className="dv-time">9:41</span>
-                <span className="dv-batt" />
-                <span className="dv-island" />
-                <span className="dv-home" />
-              </div>
-            </div>
+          <div key={variant} className="dv-single">
+            <Device variant={variant} />
           </div>
         </div>
       </div>
@@ -485,31 +540,31 @@ export const SCREEN_CSS = `
   color:rgba(255,255,255,.5);border-top:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
 
 /* devices */
-.dv-fit{position:relative;width:100%;padding:24px 0;overflow:hidden}
-.dv-comp{position:absolute;top:24px;transform-origin:top left}
+.dv-fit{position:relative;width:100%;padding:16px 0;overflow:hidden}
+.dv-comp{position:absolute;top:16px;transform-origin:top left}
+.dv-single{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;animation:dv-in .5s ease both}
+@keyframes dv-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .dv-scale{transform-origin:top left}
-.dv-comp>div{position:absolute}
-.dv-mon{left:200px;top:0;width:570px}
-.dv-mon-bezel{position:relative !important;background:#0a0a0a;border-radius:16px;padding:12px 12px 26px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px rgba(0,0,0,.7)}
-.dv-mon-screen{width:546px;height:339px;overflow:hidden;border-radius:4px;background:#f1f1ef}
-.dv-mon-neck{position:relative !important;width:84px;height:46px;margin:0 auto;background:linear-gradient(90deg,#76767b,#d6d6db 50%,#76767b)}
-.dv-mon-base{position:relative !important;width:210px;height:9px;margin:0 auto;border-radius:0 0 10px 10px;background:linear-gradient(#e4e4e8,#8d8d92)}
-.dv-pad{left:0;top:176px;width:184px;height:240px;padding:8px;border-radius:20px;background:#0b0b0b;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 24px 50px rgba(0,0,0,.7);z-index:2}
-.dv-pad-screen{width:168px;height:224px;border-radius:12px;overflow:hidden;background:#f1f1ef}
-.dv-cam{position:absolute;left:50%;top:3px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#2c2c2e}
-.dv-phone{left:752px;top:118px;width:148px;height:300px;padding:4px;border-radius:30px;z-index:3;
-  background:linear-gradient(145deg,#8e8e93,#3a3a3d 45%,#6d6d72);box-shadow:0 26px 50px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.25)}
-.dv-phone-bezel{width:100%;height:100%;padding:5px;border-radius:26px;background:#050505}
-.dv-phone-screen{position:relative;width:130px;height:281px;border-radius:21px;overflow:hidden;background:#f1f1ef}
-.dv-b{position:absolute;width:2px;border-radius:2px;background:#5a5a5f}
-.dv-b1{left:-2px;top:46px;height:9px}.dv-b2{left:-2px;top:66px;height:18px}.dv-b3{left:-2px;top:90px;height:18px}.dv-b4{right:-2px;top:80px;height:30px}
-.dv-island{position:absolute;left:50%;top:6px;width:40px;height:12px;margin-left:-20px;border-radius:8px;background:#000}
-.dv-time{position:absolute;left:14px;top:6px;font:700 6.5px/12px Arial,sans-serif;color:#111}
-.dv-batt{position:absolute;right:12px;top:9px;width:10px;height:5px;border-radius:2px;background:#111}
-.dv-home{position:absolute;left:50%;bottom:4px;width:42px;height:2px;margin-left:-21px;border-radius:2px;background:#111}
-.svc-dev-win .dv-mon,.svc-dev-win .dv-pad,.svc-dev-win .dv-phone{animation:dv-float 7s ease-in-out infinite}
-.svc-dev-win .dv-pad{animation-duration:6s;animation-delay:-2s}.svc-dev-win .dv-phone{animation-duration:8s;animation-delay:-4s}
-@keyframes dv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dv-screen{position:relative;overflow:hidden;background:#f1f1ef}
+.dv-mon{width:600px}
+.dv-mon-bezel{background:#0a0a0a;border-radius:16px;padding:12px 12px 26px;border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.dv-mon-screen{width:576px;height:358px;border-radius:4px}
+.dv-mon-neck{width:90px;height:46px;margin:0 auto;background:linear-gradient(90deg,#76767b,#d6d6db 50%,#76767b)}
+.dv-mon-base{width:220px;height:9px;margin:0 auto;border-radius:0 0 10px 10px;background:linear-gradient(#e4e4e8,#8d8d92)}
+.dv-pad{position:relative;padding:12px;border-radius:28px;background:#0b0b0b;border:1.5px solid rgba(255,255,255,.3);box-shadow:0 24px 50px rgba(0,0,0,.7)}
+.dv-pad-screen{width:330px;height:440px;border-radius:14px}
+.dv-cam{position:absolute;left:50%;top:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2c2c2e}
+.dv-phone{position:relative;padding:4px;border-radius:38px;background:linear-gradient(145deg,#8e8e93,#3a3a3d 45%,#6d6d72);box-shadow:0 26px 50px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.25)}
+.dv-phone-bezel{padding:5px;border-radius:34px;background:#050505}
+.dv-phone-screen{width:230px;height:498px;border-radius:29px}
+.dv-b{position:absolute;width:3px;border-radius:2px;background:#5a5a5f}
+.dv-b1{left:-3px;top:70px;height:14px}.dv-b2{left:-3px;top:100px;height:28px}.dv-b3{left:-3px;top:136px;height:28px}.dv-b4{right:-3px;top:120px;height:46px}
+.dv-island{position:absolute;left:50%;top:8px;width:58px;height:17px;margin-left:-29px;border-radius:10px;background:#000}
+.dv-time{position:absolute;left:22px;top:8px;font:700 9.5px/17px Arial,sans-serif;color:#111}
+.dv-batt{position:absolute;right:20px;top:13px;width:15px;height:7px;border-radius:2px;background:#111}
+.dv-home{position:absolute;left:50%;bottom:6px;width:70px;height:3px;margin-left:-35px;border-radius:3px;background:#111}
+.dv-cursor{position:absolute;z-index:6;display:flex;align-items:flex-start;pointer-events:none;left:6%;top:96%;opacity:0;animation-duration:10s;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.dv-cursor span{margin:14px 0 0 -2px;padding:2px 8px;border-radius:99px;background:#18a0fb;color:#fff;font:600 10px/1.3 Arial,sans-serif}
 
 /* XIV QR page (from the portfolio project) */
 .xv{box-sizing:border-box;position:relative;display:flex;flex-direction:column;background:#f1f1ef;color:#141414;font-family:Geist,Arial,sans-serif;overflow:hidden;text-align:left;line-height:1.25}
@@ -528,6 +583,7 @@ export const SCREEN_CSS = `
 .xv-search{display:flex;align-items:center;justify-content:space-between;background:#dcdcda;height:var(--sh);padding:0 12px;font-size:var(--sf);color:#6b6b6b;border-radius:2px;flex:none}
 .xv-search svg{width:15px;height:15px;color:#333}.xv-search em{font-style:normal;letter-spacing:.06em}
 .xv-body{flex:1;display:grid;min-height:0}
+.xv .xv-copy h5,.xv .xv-copy p,.xv .xv-card figcaption{color:#141414}
 .xv-copy h5{font:900 var(--hf)/.92 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
 .xv-copy p{font-size:var(--pf);line-height:1.3;margin-top:12px}
 .xv-cards{display:grid}
@@ -538,7 +594,7 @@ export const SCREEN_CSS = `
 .xv-card figcaption b{margin-left:6px}
 .xv-shop{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;background:#dcdcda;height:var(--bh);padding:0 18px;font-size:var(--bf);font-weight:500;min-width:var(--bw)}
 
-.xv-desktop{width:1000px;height:622px;padding:34px 44px 40px;--g:22px;--nf:14px;--lg:13px;--c:44px;--cp:22px;--cf:14px;--sh:38px;--sf:12px;--hf:56px;--pf:15px;--bh:44px;--bf:14px;--bw:200px}
+.xv-desktop{width:1000px;height:622px;padding:34px 44px 40px;--g:22px;--nf:14px;--lg:13px;--c:44px;--cp:22px;--cf:14px;--sh:38px;--sf:12px;--hf:48px;--pf:15px;--bh:44px;--bf:14px;--bw:200px}
 .xv-desktop .xv-cats{margin-top:20px}.xv-desktop .xv-search{width:320px;margin-top:14px}
 .xv-desktop .xv-body{grid-template-columns:340px 1fr;grid-template-areas:"copy cards" "foot cards";grid-template-rows:1fr auto;column-gap:30px;margin-top:22px}
 .xv-desktop .xv-copy{grid-area:copy;align-self:end;padding-bottom:34px}.xv-desktop .xv-foot{grid-area:foot}
@@ -557,6 +613,17 @@ export const SCREEN_CSS = `
 .xv-phone .xv-body{display:flex;flex-direction:column;gap:22px;margin-top:34px;justify-content:flex-end}
 .xv-phone .xv-cards{display:flex;gap:14px;height:230px;margin-right:-22px}
 .xv-phone .xv-card{flex:none;width:160px}.xv-phone .xv-card figcaption{display:block}
+
+/* build-in reveal */
+.xv-build .r1{--d:.4s}.xv-build .r2{--d:.55s}.xv-build .r3{--d:.85s}.xv-build .r4{--d:1.1s}.xv-build .r5{--d:1.7s}.xv-build .r6{--d:2.3s}
+.xv-build .r7{--d:3s}.xv-build .r8{--d:3.8s}.xv-build .r9{--d:4.5s}.xv-build .r10{--d:5.1s}.xv-build .r11{--d:5.7s}.xv-build .r12{--d:6.5s}
+.xv-build .r1,.xv-build .r2,.xv-build .r4,.xv-build .r5,.xv-build .r6,.xv-build .r8,.xv-build .r9,.xv-build .r10,.xv-build .r11,.xv-build .r12{animation:xv-in .55s ease var(--d) both,xv-sel 1.1s linear var(--d) both}
+.xv-build .r3{animation:xv-fade .5s ease var(--d) both}
+.xv-build .r7{animation:xv-wipe .9s ease var(--d) both,xv-sel 1.4s linear var(--d) both}
+@keyframes xv-in{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes xv-fade{0%{opacity:0}100%{opacity:1}}
+@keyframes xv-wipe{0%{opacity:1;clip-path:inset(0 100% 0 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes xv-sel{0%,70%{outline:2px solid #18a0fb;outline-offset:4px}100%{outline:2px solid transparent;outline-offset:4px}}
 
 /* seo */
 .svc-seo{font-family:Arial,sans-serif;font-size:11px}
@@ -586,7 +653,7 @@ export const SCREEN_CSS = `
 @keyframes seo-serp{0%,2%{opacity:0;transform:translateY(8px)}8%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
 @keyframes seo-rank{0%,14%{opacity:0;transform:scale(.6)}20%,93%{opacity:1;transform:none}98%,100%{opacity:0}}
 @keyframes seo-ring{0%,16%{stroke-dashoffset:100}38%,93%{stroke-dashoffset:var(--off)}98%,100%{stroke-dashoffset:100}}
-${appear("row0", 40)}${appear("row1", 48)}${appear("row2", 56)}${appear("row3", 64)}
+${cursorKeyframes()}${appear("row0", 40)}${appear("row1", 48)}${appear("row2", 56)}${appear("row3", 64)}
 
 .svc-win[data-live="false"] *{animation-play-state:paused !important}
 
@@ -596,5 +663,5 @@ ${appear("row0", 40)}${appear("row1", 48)}${appear("row2", 56)}${appear("row3", 
 }
 @media (max-width:640px){.svc-stage{padding:12px}}
 @media (max-width:420px){.svc-win{font-size:10px}.svc-gutter{width:26px;padding-right:6px}}
-@media (prefers-reduced-motion:reduce){.svc-win *{animation:none !important}.svc-ring-fg{stroke-dashoffset:var(--off)}}
+@media (prefers-reduced-motion:reduce){.svc-win *{animation:none !important}.dv-cursor{display:none}.svc-ring-fg{stroke-dashoffset:var(--off)}}
 `;
