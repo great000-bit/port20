@@ -67,7 +67,10 @@
   {
     "title": "Real Estate Reel Edit",
     "tag": "Captions and pacing",
-    "tools": [],
+    "tools": [
+      "CapCut",
+      "Adobe Premiere Pro"
+    ],
     "video": "/motion/edit-06.mp4",
     "poster": "/motion/edit-06-poster.jpg",
     "aspect": "9/16"
