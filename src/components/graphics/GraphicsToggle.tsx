@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Palette, Layers } from "lucide-react";
+import { Palette, Layers, Megaphone } from "lucide-react";
 
-type View = "graphics" | "branding";
+type View = "graphics" | "branding" | "ads";
 
 export default function GraphicsToggle({
   view,
@@ -57,6 +57,11 @@ export default function GraphicsToggle({
           background: transparent; cursor: pointer;
           font-family: Arial, sans-serif; font-size: 13px; font-weight: 600;
           color: var(--fg-muted); transition: all 0.2s;
+          white-space: nowrap; flex: none;
+        }
+        @media (max-width: 440px) {
+          .gx-toggle { gap: 2px; padding: 4px; }
+          .gx-toggle-btn { padding: 9px 11px; font-size: 12px; gap: 5px; }
         }
         .gx-toggle-btn.gx-active {
           background: var(--accent); color: #fff;
@@ -77,6 +82,12 @@ export default function GraphicsToggle({
             onClick={() => setView("branding")}
           >
             <Layers size={14} /> Branding
+          </button>
+          <button
+            className={`gx-toggle-btn${view === "ads" ? " gx-active" : ""}`}
+            onClick={() => setView("ads")}
+          >
+            <Megaphone size={14} /> Ads Design
           </button>
         </div>
       </div>

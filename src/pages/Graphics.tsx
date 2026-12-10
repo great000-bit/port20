@@ -5,11 +5,12 @@ import GraphicsHero from "../components/graphics/GraphicsHero";
 import GraphicsToggle from "../components/graphics/GraphicsToggle";
 import GraphicsWork from "../components/graphics/GraphicsWork";
 import BrandingWork from "../components/graphics/BrandingWork";
+import AdsWork from "../components/graphics/AdsWork";
 import RateCard from "../components/graphics/RateCard";
 import GraphicsFooter from "../components/graphics/GraphicsFooter";
 import Contact from "../components/Contact";
 
-type View = "graphics" | "branding";
+type View = "graphics" | "branding" | "ads";
 
 export default function Graphics() {
   const [view, setView] = useState<View>("graphics");
@@ -21,7 +22,7 @@ export default function Graphics() {
       <main id="gx-content">
         <GraphicsHero />
         <GraphicsToggle view={view} setView={setView} />
-        {view === "graphics" ? <GraphicsWork /> : <BrandingWork />}
+        {view === "graphics" ? <GraphicsWork /> : view === "branding" ? <BrandingWork /> : <AdsWork />}
         <RateCard />
         <Contact />
       </main>
