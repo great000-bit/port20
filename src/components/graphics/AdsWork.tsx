@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, X, GalleryHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, X, GalleryHorizontal } from "lucide-react";
 
 type Campaign = { id: string; title: string; tag: string; cover: string; slides: { src: string; alt: string }[] };
 
@@ -38,6 +38,10 @@ function CarouselModal({ campaign, onClose }: { campaign: Campaign; onClose: () 
   const trackRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState<"forward" | "back">("forward");
+  const [moving, setMoving] = useState(false);
+  const lastLeft = useRef(0);
+  const idleTimer = useRef<number>();
   const total = campaign.slides.length;
 
   const goTo = useCallback((i: number) => {
@@ -66,11 +70,23 @@ function CarouselModal({ campaign, onClose }: { campaign: Campaign; onClose: () 
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, goTo, index]);
 
+  /* Observe the swipe: track direction and whether the user is mid-swipe */
   const onScroll = () => {
     const el = trackRef.current;
     if (!el || !el.clientWidth) return;
+    const delta = el.scrollLeft - lastLeft.current;
+    lastLeft.current = el.scrollLeft;
+    if (Math.abs(delta) > 1) setDir(delta > 0 ? "forward" : "back");
+    setMoving(true);
+    window.clearTimeout(idleTimer.current);
+    idleTimer.current = window.setTimeout(() => setMoving(false), 450);
     setIndex(Math.round(el.scrollLeft / el.clientWidth));
   };
+
+  useEffect(() => () => window.clearTimeout(idleTimer.current), []);
+
+  /* First card always points forward, last card always points back, the middle follows the user's last movement */
+  const hintDir: "forward" | "back" = index === 0 ? "forward" : index === total - 1 ? "back" : dir;
 
   return createPortal(
     <div className="gx-ads-overlay" role="dialog" aria-modal="true" aria-label={`${campaign.title} carousel`} onClick={onClose}>
@@ -104,12 +120,11 @@ function CarouselModal({ campaign, onClose }: { campaign: Campaign; onClose: () 
           </button>
         </div>
 
-        {index < total - 1 && (
-          <div className="gx-ads-hint" aria-hidden="true">
-            <span>Swipe through</span>
-            <ArrowRight size={16} className="gx-ads-hint-arrow" />
-          </div>
-        )}
+        <div className={`gx-ads-hint gx-ads-hint-${hintDir}${moving ? " is-moving" : ""}`} aria-hidden="true" key={hintDir}>
+          {hintDir === "back" && <ArrowLeft size={16} className="gx-ads-hint-arrow" />}
+          <span>{hintDir === "back" ? "Swipe back" : "Swipe through"}</span>
+          {hintDir === "forward" && <ArrowRight size={16} className="gx-ads-hint-arrow" />}
+        </div>
 
         <div className="gx-ads-dots">
           {campaign.slides.map((s, i) => (
@@ -168,13 +183,23 @@ export default function AdsWork() {
         .gx-ads-arrow:hover:not(:disabled) { background: #fff; color: #000; }
         .gx-ads-arrow:disabled { opacity: .25; cursor: default; }
         .gx-ads-prev { left: 10px; } .gx-ads-next { right: 10px; }
-        .gx-ads-hint { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 12px; font: 600 13px Arial, sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.8); }
+        .gx-ads-hint { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 12px; font: 600 13px Arial, sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.8); transition: opacity .3s ease; }
+        .gx-ads-hint.is-moving { opacity: 0; }
         .gx-ads-hint-arrow { animation: gx-ads-nudge 2.2s ease-in-out infinite; }
         @keyframes gx-ads-nudge {
           0% { transform: translateX(0); }
           12% { transform: translateX(12px); }
           25% { transform: translateX(0); }
           37% { transform: translateX(12px); }
+          50% { transform: translateX(0); }
+          100% { transform: translateX(0); }
+        }
+        .gx-ads-hint-back .gx-ads-hint-arrow { animation-name: gx-ads-nudge-back; }
+        @keyframes gx-ads-nudge-back {
+          0% { transform: translateX(0); }
+          12% { transform: translateX(-12px); }
+          25% { transform: translateX(0); }
+          37% { transform: translateX(-12px); }
           50% { transform: translateX(0); }
           100% { transform: translateX(0); }
         }
