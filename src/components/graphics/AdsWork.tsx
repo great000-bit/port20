@@ -18,6 +18,20 @@ const CAMPAIGNS: Campaign[] = [
       { src: "/graphics/ads/zenlyfe-05.jpg", alt: "Zenlyfe Daily Prebiotic Fiber ad" },
     ],
   },
+  {
+    id: "celloux",
+    title: "Celloux Crypto App Ads",
+    tag: "Ads design",
+    cover: "/graphics/ads/celloux-01.jpg",
+    slides: [
+      { src: "/graphics/ads/celloux-01.jpg", alt: "Celloux ad, Alerts wey no dey let Pocket rest" },
+      { src: "/graphics/ads/celloux-02.jpg", alt: "Celloux ad, Rates Wey Dey sort ur Plenty Bills" },
+      { src: "/graphics/ads/celloux-03.jpg", alt: "Celloux ad, Your dream life is one Celloux trade away" },
+      { src: "/graphics/ads/celloux-04.jpg", alt: "Celloux ad, Trade Freely with Celloux" },
+      { src: "/graphics/ads/celloux-05.jpg", alt: "Celloux ad, Celloux owns the best rate" },
+      { src: "/graphics/ads/celloux-06.jpg", alt: "Celloux ad, High Rate, Boss Moves Start with Better Rates" },
+    ],
+  },
 ];
 
 function CarouselModal({ campaign, onClose }: { campaign: Campaign; onClose: () => void }) {
