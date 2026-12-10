@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, X, GalleryHorizontal } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X, GalleryHorizontal } from "lucide-react";
 
 type Campaign = { id: string; title: string; tag: string; cover: string; slides: { src: string; alt: string }[] };
 
@@ -12,9 +12,9 @@ const CAMPAIGNS: Campaign[] = [
     cover: "/graphics/ads/zenlyfe-01.jpg",
     slides: [
       { src: "/graphics/ads/zenlyfe-01.jpg", alt: "Zenlyfe ad campaign overview" },
+      { src: "/graphics/ads/zenlyfe-04.jpg", alt: "Zenlyfe product range ad, Your Daily Wellness Ritual" },
       { src: "/graphics/ads/zenlyfe-02.jpg", alt: "Zenlyfe Plant Protein ad, Your Daily Nutrition" },
       { src: "/graphics/ads/zenlyfe-03.jpg", alt: "Zenlyfe Green Tea ad, Reset from Within" },
-      { src: "/graphics/ads/zenlyfe-04.jpg", alt: "Zenlyfe product range ad, Your Daily Wellness Ritual" },
       { src: "/graphics/ads/zenlyfe-05.jpg", alt: "Zenlyfe Daily Prebiotic Fiber ad" },
     ],
   },
@@ -22,14 +22,14 @@ const CAMPAIGNS: Campaign[] = [
     id: "celloux",
     title: "Celloux Crypto App Ads",
     tag: "Ads design",
-    cover: "/graphics/ads/celloux-01.jpg",
+    cover: "/graphics/ads/celloux-02.jpg",
     slides: [
-      { src: "/graphics/ads/celloux-01.jpg", alt: "Celloux ad, Alerts wey no dey let Pocket rest" },
       { src: "/graphics/ads/celloux-02.jpg", alt: "Celloux ad, Rates Wey Dey sort ur Plenty Bills" },
-      { src: "/graphics/ads/celloux-03.jpg", alt: "Celloux ad, Your dream life is one Celloux trade away" },
-      { src: "/graphics/ads/celloux-04.jpg", alt: "Celloux ad, Trade Freely with Celloux" },
       { src: "/graphics/ads/celloux-05.jpg", alt: "Celloux ad, Celloux owns the best rate" },
       { src: "/graphics/ads/celloux-06.jpg", alt: "Celloux ad, High Rate, Boss Moves Start with Better Rates" },
+      { src: "/graphics/ads/celloux-01.jpg", alt: "Celloux ad, Alerts wey no dey let Pocket rest" },
+      { src: "/graphics/ads/celloux-03.jpg", alt: "Celloux ad, Your dream life is one Celloux trade away" },
+      { src: "/graphics/ads/celloux-04.jpg", alt: "Celloux ad, Trade Freely with Celloux" },
     ],
   },
 ];
@@ -104,6 +104,13 @@ function CarouselModal({ campaign, onClose }: { campaign: Campaign; onClose: () 
           </button>
         </div>
 
+        {index < total - 1 && (
+          <div className="gx-ads-hint" aria-hidden="true">
+            <span>Swipe through</span>
+            <ArrowRight size={16} className="gx-ads-hint-arrow" />
+          </div>
+        )}
+
         <div className="gx-ads-dots">
           {campaign.slides.map((s, i) => (
             <button key={s.src} className={i === index ? "on" : ""} onClick={() => goTo(i)} aria-label={`Go to slide ${i + 1}`} />
@@ -161,13 +168,23 @@ export default function AdsWork() {
         .gx-ads-arrow:hover:not(:disabled) { background: #fff; color: #000; }
         .gx-ads-arrow:disabled { opacity: .25; cursor: default; }
         .gx-ads-prev { left: 10px; } .gx-ads-next { right: 10px; }
-        .gx-ads-dots { display: flex; justify-content: center; gap: 8px; flex: none; padding: 14px 0 4px; }
+        .gx-ads-hint { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 12px; font: 600 13px Arial, sans-serif; letter-spacing: .02em; color: rgba(255,255,255,.8); }
+        .gx-ads-hint-arrow { animation: gx-ads-nudge 2.2s ease-in-out infinite; }
+        @keyframes gx-ads-nudge {
+          0% { transform: translateX(0); }
+          12% { transform: translateX(12px); }
+          25% { transform: translateX(0); }
+          37% { transform: translateX(12px); }
+          50% { transform: translateX(0); }
+          100% { transform: translateX(0); }
+        }
+        .gx-ads-dots { display: flex; justify-content: center; gap: 8px; flex: none; padding: 12px 0 4px; }
         .gx-ads-dots button { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255,255,255,.3); cursor: pointer; transition: width .25s, background .25s; }
         .gx-ads-dots button.on { width: 24px; background: #fff; }
         .gx-ads-leave { flex: none; align-self: center; margin-top: 8px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #fff; font: 600 13px Arial, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
         .gx-ads-leave:hover { background: #fff; color: #000; }
         @media (max-width: 640px) { .gx-ads-overlay { padding: 0; } .gx-ads-modal { height: 100dvh; border-radius: 0; border: none; padding: 14px 12px 12px; } .gx-ads-arrow { display: none; } }
-        @media (prefers-reduced-motion: reduce) { .gx-ads-overlay { animation: none; } .gx-ads-track { scroll-behavior: auto; } }
+        @media (prefers-reduced-motion: reduce) { .gx-ads-overlay { animation: none; } .gx-ads-hint-arrow { animation: none; } .gx-ads-track { scroll-behavior: auto; } }
       `}</style>
 
       <section id="gx-content" className="gx-grid-wrap" aria-label="Ads design work">
