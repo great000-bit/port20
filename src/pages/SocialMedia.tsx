@@ -54,7 +54,7 @@ export default function SocialMedia() {
 
   return (
     <div className="sm-page">
-      <Seo page="home" />
+      <Seo custom={{ path: "/social-media", title: "Social Media Management Portfolio | Great Emman-Wori", description: "Social media strategy, content planning, community management and platform analytics by Great Emman-Wori. Explore Instagram, Threads and X performance.", ogType: "website" }} />
       <style>{`
         .sm-page{--sm-olive:#a8bc66;--sm-olive-2:#5f6b1f;--sm-muted:rgba(255,255,255,.58);background:#050605;color:#f6f7f2;min-height:100vh;overflow:hidden;font-family:Geist,Arial,sans-serif}
         .sm-page *{box-sizing:border-box}
@@ -257,7 +257,7 @@ export default function SocialMedia() {
                 [BarChart3,"Analytics and reporting","Performance reviews, audience signals and practical next steps based on real metrics."],
                 [Search,"Social optimisation","Profile positioning, discoverability, keywords, hashtags and content refinement."],
                 [Play,"Short-form content","Reels and short-form ideas built to earn attention and encourage meaningful action."],
-              ].map(([Icon,title,copy])=><motion.article className="sm-service" key={String(title)} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}}><Icon size={21}/><h3>{String(title)}</h3><p>{String(copy)}</p></motion.article>)}
+              ].map(([Icon,title,copy])=>{ const ServiceIcon = Icon as React.ElementType; return <motion.article className="sm-service" key={String(title)} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}}><ServiceIcon size={21}/><h3>{String(title)}</h3><p>{String(copy)}</p></motion.article>; })}
             </div>
           </div>
         </section>
