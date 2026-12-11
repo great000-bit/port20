@@ -7,6 +7,7 @@ const PORTFOLIOS = [
   { key: "graphics", label: "Graphics", href: "/graphics" },
   { key: "uiux", label: "UI/UX", href: "/uiux" },
   { key: "motion", label: "Motion", href: "/motion" },
+  { key: "social", label: "Social Media", href: "/social-media" },
 ];
 
 /* Nav for the portfolio sub-pages. Carries the same pill as the main site
