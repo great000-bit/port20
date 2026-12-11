@@ -128,7 +128,7 @@ export default function SocialMedia() {
                   <span className="sm-platform-icon"><Instagram size={21}/></span>
                   <div><span className="sm-platform-name">Instagram</span><span className="sm-platform-sub">30-day account performance</span></div>
                 </div>
-                <p className="sm-description">Content performance across posts, stories and reels. The dashboard shows which formats contributed most to account views and where future creative testing can focus.</p>
+                <p className="sm-description">The account recorded 1,177 views in 30 days. Posts brought in 790 views, stories added 296 and reels contributed 91.</p>
                 <div className="sm-metrics">
                   {platformMetrics.map(m=><MetricTile key={m.label} value={m.value} label={m.label} note={m.note}/>)}
                 </div>
@@ -142,9 +142,9 @@ export default function SocialMedia() {
                   ))}
                 </div>
                 <ul className="sm-work-list">
-                  <li><CheckCircle2 size={15}/> Content planning and platform-specific publishing</li>
-                  <li><CheckCircle2 size={15}/> Post, story and reel performance review</li>
-                  <li><CheckCircle2 size={15}/> Visual consistency and audience-focused content direction</li>
+                  <li><CheckCircle2 size={15}/> Posts accounted for 67% of the recorded views</li>
+                  <li><CheckCircle2 size={15}/> Stories contributed 25% of the views</li>
+                  <li><CheckCircle2 size={15}/> Reels contributed the remaining 8%</li>
                 </ul>
               </div>
               <EvidenceImage src="/social-evidence/instagram.webp" alt="Instagram professional dashboard showing 1,177 views, 220 viewers and content performance" label="INSTAGRAM"/>
@@ -160,7 +160,7 @@ export default function SocialMedia() {
                   <span className="sm-platform-icon"><MessageCircle size={21}/></span>
                   <div><span className="sm-platform-name">Threads</span><span className="sm-platform-sub">@creative_emman</span></div>
                 </div>
-                <p className="sm-description">A conversational content approach built around useful creative insights, clear positioning and community participation. The 30-day dashboard records the strongest lift toward the end of the reporting period.</p>
+                <p className="sm-description">The account reached 18.6K views in 30 days, with 312 interactions and 560 followers shown in the dashboard. Daily views climbed noticeably toward the end of the period.</p>
                 <div className="sm-metrics">
                   <MetricTile value="18.6K" label="Views" note="Nov 11 to Dec 10, 2026"/>
                   <MetricTile value="560" label="Followers" note="Dashboard summary"/>
@@ -183,7 +183,7 @@ export default function SocialMedia() {
                   <span className="sm-platform-icon"><Send size={21}/></span>
                   <div><span className="sm-platform-name">X client account</span><span className="sm-platform-sub">@zaraelisecfc · Featured post</span></div>
                 </div>
-                <p className="sm-description">A client account case study for a Chelsea-focused football community. The featured post used a simple morning conversation prompt to invite replies and encourage participation from the audience.</p>
+                <p className="sm-description">For Zara Elise's Chelsea community, this post opened with a simple morning question. It generated 17,238 impressions and 491 engagements, including 54 replies and 39 reposts.</p>
                 <div className="sm-metrics">
                   <MetricTile value="17,238" label="Impressions" note="Featured client post"/>
                   <MetricTile value="491" label="Engagements" note={xEngagementRate+"% engagement / impressions"}/>
@@ -212,7 +212,7 @@ export default function SocialMedia() {
           </div>
         </section>
 
-        <Contact heading="Let's Build." sub="Clients, collaborators and creative partners, reach out." />
+        <Contact heading="Let's talk." sub="For social media management enquiries and project collaborations, get in touch." />
       </main>
       <Footer />
     </div>
