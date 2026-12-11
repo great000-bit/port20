@@ -33,6 +33,7 @@ function EvidenceImage({ src, alt, label }: { src: string; alt: string; label: s
     <figure className="sm-evidence">
       <div className="sm-evidence-top"><span className="sm-evidence-dot"/><span>{label}</span><span className="sm-evidence-lock">Account dashboard</span></div>
       <img src={src} alt={alt} loading="lazy" />
+      <motion.div className="sm-evidence-glow" aria-hidden="true" initial={{ y: "-110%" }} whileInView={{ y: "310%" }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1], delay: 0.12 }} />
       <figcaption>Figures shown as captured in the platform dashboard</figcaption>
     </figure>
   );
@@ -85,6 +86,7 @@ export default function SocialMedia() {
         .sm-work-list svg{color:var(--accent-text);flex:none;margin-top:1px}
         .sm-evidence{position:relative;isolation:isolate;margin:0;border:1px solid rgba(255,255,255,.15);border-radius:21px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 28px 70px rgba(0,0,0,.62),0 0 34px rgba(255,255,255,.035);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .5s,box-shadow .5s}
         .sm-evidence:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.09),transparent 24%,transparent 72%,rgba(255,255,255,.035));mix-blend-mode:screen}
+        .sm-evidence-glow{position:absolute;left:-12%;right:-12%;top:0;height:38%;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.16) 42%,rgba(255,255,255,.07) 68%,transparent);filter:blur(15px);opacity:.8;mix-blend-mode:screen}
         .sm-evidence:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 34px 82px rgba(0,0,0,.72),0 0 40px rgba(255,255,255,.055)}
         .sm-evidence-top{height:43px;display:flex;align-items:center;gap:9px;padding:0 13px;border-bottom:1px solid rgba(255,255,255,.1);font:11px Arial,sans-serif;color:rgba(255,255,255,.75)}
         .sm-evidence-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
