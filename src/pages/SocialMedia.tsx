@@ -144,9 +144,9 @@ export default function SocialMedia() {
                   ))}
                 </div>
                 <ul className="sm-work-list">
-                  <li><CheckCircle2 size={15}/> Posts accounted for 67% of the recorded views</li>
-                  <li><CheckCircle2 size={15}/> Stories contributed 25% of the views</li>
-                  <li><CheckCircle2 size={15}/> Reels contributed the remaining 8%</li>
+                  <li><CheckCircle2 size={15}/> Posts accounted for 67% of the recorded views.</li>
+                  <li><CheckCircle2 size={15}/> Stories contributed 25% of the views.</li>
+                  <li><CheckCircle2 size={15}/> Reels contributed the remaining 8%.</li>
                 </ul>
               </div>
               <EvidenceImage src="/social-evidence/instagram.webp" alt="Instagram professional dashboard showing 1,177 views, 220 viewers and content performance" label="INSTAGRAM"/>
