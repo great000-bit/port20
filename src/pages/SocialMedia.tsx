@@ -66,7 +66,7 @@ export default function SocialMedia() {
     <div className="sm-page">
       <Seo custom={{ path: "/social-media", title: "Social Media Management Portfolio | Great Emman-Wori", description: "Social media management work, platform insights and client results by Great Emman-Wori.", ogType: "website" }} />
       <style>{`
-        .sm-page{background:#000;color:#fff;min-height:100vh;overflow:hidden;position:relative;isolation:isolate}
+        .sm-page{background:#000;color:#fff;min-height:100vh;overflow:hidden;position:relative;isolation:isolate}.sm-page .sh-section{background:#000!important}.sm-page .sh-glow{background:radial-gradient(ellipse,rgba(255,255,255,.055) 0%,transparent 68%)!important}
         .sm-page *{box-sizing:border-box}
         .sm-wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
         .sm-section{padding:clamp(68px,9vw,112px) 0;position:relative}
