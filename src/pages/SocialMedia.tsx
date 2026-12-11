@@ -5,9 +5,6 @@ import {
   CheckCircle2, Instagram, MessageCircle, MousePointer2, Repeat2,
   Send, Sparkles, TrendingUp, Users, Eye, Heart, Play, Search,
 } from "lucide-react";
-import {
-  Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from "recharts";
 import Seo from "../components/Seo";
 
 const fadeUp = {
@@ -15,14 +12,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const threadsTrend = [
-  { day: "Nov 11", views: 180 }, { day: "Nov 14", views: 220 },
-  { day: "Nov 17", views: 160 }, { day: "Nov 20", views: 260 },
-  { day: "Nov 23", views: 190 }, { day: "Nov 26", views: 240 },
-  { day: "Nov 29", views: 210 }, { day: "Dec 2", views: 920 },
-  { day: "Dec 4", views: 1850 }, { day: "Dec 6", views: 2650 },
-  { day: "Dec 8", views: 4100 }, { day: "Dec 10", views: 3650 },
-];
+
 
 const instagramMix = [
   { label: "Posts", value: 790, percent: 67, color: "#a8bc66" },
@@ -203,7 +193,8 @@ export default function SocialMedia() {
                 ["18.6K","Threads views","30-day period",Eye],
                 ["560","Threads followers","Profile audience",Users],
                 ["312","Threads interactions","30-day period",Heart],
-                ["17,238","X impressions","Featured post",TrendingUp],
+                ["17,238","X impressions","Client featured post",TrendingUp],
+                ["1,379","X profile views","Profile insights",Eye],
               ].map(([value,label,note,Icon])=><motion.div key={String(label)} variants={fadeUp}><Metric value={String(value)} label={String(label)} note={String(note)} icon={Icon as React.ElementType}/></motion.div>)}
             </motion.div>
           </div>
@@ -216,7 +207,7 @@ export default function SocialMedia() {
               <motion.article className="sm-panel" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}}>
                 <div className="sm-panel-head"><div className="sm-platform"><span className="sm-platform-icon"><MessageCircle size={19}/></span> Threads</div><span className="sm-period">NOV 11 – DEC 10 · 2026</span></div>
                 <div className="sm-platform-total">18.6K <small>total views</small></div>
-                <div className="sm-chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={threadsTrend} margin={{top:14,right:4,left:-22,bottom:0}}><defs><linearGradient id="threadsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#a8bc66" stopOpacity={.35}/><stop offset="100%" stopColor="#a8bc66" stopOpacity={0}/></linearGradient></defs><CartesianGrid stroke="rgba(255,255,255,.08)" vertical={false}/><XAxis dataKey="day" tick={{fill:"rgba(255,255,255,.4)",fontSize:10}} axisLine={false} tickLine={false} interval={3}/><YAxis tick={{fill:"rgba(255,255,255,.35)",fontSize:10}} axisLine={false} tickLine={false}/><Tooltip contentStyle={{background:"#151810",border:"1px solid rgba(168,188,102,.25)",borderRadius:10,color:"#fff"}}/><Area type="monotone" dataKey="views" stroke="#b7cc79" strokeWidth={2.5} fill="url(#threadsFill)" /></AreaChart></ResponsiveContainer></div>
+                <div className="sm-insight"><TrendingUp size={17}/><div><strong>Momentum visible in the dashboard</strong><p>The supplied 30-day insights show a sharp lift in daily views toward the end of the reporting period. The dashboard does not expose exact daily values, so no estimated time-series has been plotted.</p></div></div>
                 <div className="sm-x-stats">
                   <div className="sm-x-stat"><strong>560</strong><span>Followers</span></div><div className="sm-x-stat"><strong>312</strong><span>Interactions</span></div><div className="sm-x-stat"><strong>18.6K</strong><span>Views</span></div>
                 </div>
@@ -226,13 +217,13 @@ export default function SocialMedia() {
 
               <motion.article className="sm-panel" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}}>
                 <div className="sm-panel-head"><div className="sm-platform"><span className="sm-platform-icon"><Send size={18}/></span> X · Featured post</div><span className="sm-period">POST ANALYTICS</span></div>
-                <div className="sm-platform-total">17,238 <small>impressions</small></div>
+                <div className="sm-platform-total">17,238 <small>impressions · client account @zaraelisecfc</small></div>
                 <div className="sm-x-stats">
                   <div className="sm-x-stat"><strong>491</strong><span>Engagements</span></div><div className="sm-x-stat"><strong>{engagementRate}%</strong><span>Engagement / impressions</span></div><div className="sm-x-stat"><strong>33</strong><span>Profile visits</span></div>
                   <div className="sm-x-stat"><strong>116</strong><span>Likes</span></div><div className="sm-x-stat"><strong>39</strong><span>Reposts</span></div><div className="sm-x-stat"><strong>54</strong><span>Replies</span></div>
                 </div>
-                <div className="sm-insight"><MessageCircle size={17}/><div><strong>Conversation-led reach</strong><p>The featured post generated 54 replies and 39 reposts, alongside 116 likes and 33 profile visits.</p></div></div>
-                <a className="sm-btn sm-btn-ghost" style={{marginTop:20}} href="https://x.com/zaraelisecfc" target="_blank" rel="noreferrer">View featured X account <ArrowUpRight size={15}/></a>
+                <div className="sm-insight"><MessageCircle size={17}/><div><strong>Conversation-led reach</strong><p>The featured client post generated 54 replies, 39 reposts and 116 likes. The separate X profile insights screenshot records 1,379 total views and 6 interactions.</p></div></div>
+                <a className="sm-btn sm-btn-ghost" style={{marginTop:20}} href="https://x.com/zaraelisecfc" target="_blank" rel="noopener noreferrer">View client X account <ArrowUpRight size={15}/></a>
               </motion.article>
 
               <motion.article className="sm-panel" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{once:true,amount:.15}} style={{gridColumn:"1 / -1"}}>
