@@ -123,7 +123,9 @@ export default async function handler(req, res) {
     ...(actions.length ? ["", "Actions:", ...actions.map((a) => `- ${a}`)] : []),
     "",
     `Device: ${visitor.device}`,
-    `IP address: ${visitor.ip}`,\n    `Visitor local time: ${localTime.value}`,\n    `Visitor time zone: ${localTime.timezone}`,
+    `IP address: ${visitor.ip}`,
+    `Visitor local time: ${localTime.value}`,
+    `Visitor time zone: ${localTime.timezone}`,
   ].join("\n");
 
   const ok = await sendEmail({
