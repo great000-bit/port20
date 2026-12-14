@@ -81,14 +81,16 @@ const US_STATES = {
   WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
 };
 
+const CONTINENTS = { AF: "Africa", AN: "Antarctica", AS: "Asia", EU: "Europe", NA: "North America", OC: "Oceania", SA: "South America" };
+
 const regionName = (country, code) => {
   if (!code) return "";
   if (country === "NG") {
     if (code === "FC") return "Federal Capital Territory";
-    return NG_STATES[code] ? `${NG_STATES[code]} State` : "";
+    return NG_STATES[code] ? `${NG_STATES[code]} State` : code;
   }
-  if (country === "US") return US_STATES[code] || "";
-  return /^[A-Za-z]{2,3}$/.test(code) ? "" : code;
+  if (country === "US") return US_STATES[code] || code;
+  return code;
 };
 
 const countryName = (code) => {
@@ -113,15 +115,53 @@ export const getVisitor = (req) => {
     req.headers["x-real-ip"] ||
     "Unknown";
   const city = decode(req.headers["x-vercel-ip-city"]);
-  const region = String(req.headers["x-vercel-ip-country-region"] || "").toUpperCase();
-  const country = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
-  const place = [city, regionName(country, region), countryName(country)].filter(Boolean).join(", ");
-  const flag = flagEmoji(country);
-  const location = place ? `${place}${flag ? ` ${flag}` : ""}` : "Unknown";
-  return { userAgent, ip, location, device: describeDevice(userAgent) };
+  const regionCode = String(req.headers["x-vercel-ip-country-region"] || "").toUpperCase();
+  const countryCode = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
+  const continentCode = String(req.headers["x-vercel-ip-continent"] || "").toUpperCase();
+  const region = regionName(countryCode, regionCode);
+  const country = countryName(countryCode);
+  const continent = CONTINENTS[continentCode] || "";
+  const flag = flagEmoji(countryCode);
+  const location = [city, region, country, continent].filter(Boolean).join(", ");
+  return {
+    userAgent,
+    ip,
+    location: location ? `${location}${flag ? ` ${flag}` : ""}` : "Unavailable",
+    city,
+    region,
+    country,
+    continent,
+    postalCode: clean(req.headers["x-vercel-ip-postal-code"], 20),
+    latitude: clean(req.headers["x-vercel-ip-latitude"], 30),
+    longitude: clean(req.headers["x-vercel-ip-longitude"], 30),
+    timezone: clean(req.headers["x-vercel-ip-timezone"], 80),
+    device: describeDevice(userAgent),
+  };
 };
 
 export const TIME_ZONE_NAME = "West Africa Time";
+
+export const visitorLocalTime = (body = {}, visitor = {}) => {
+  const date = new Date();
+  let timeZone = clean(body.clientTimezone, 80) || visitor.timezone || "Africa/Lagos";
+  try {
+    new Intl.DateTimeFormat("en-GB", { timeZone }).format(date);
+  } catch {
+    timeZone = visitor.timezone || "Africa/Lagos";
+  }
+  try {
+    return {
+      value: new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        dateStyle: "full",
+        timeStyle: "long",
+      }).format(date),
+      timezone: timeZone,
+    };
+  } catch {
+    return { value: date.toISOString(), timezone: "UTC" };
+  }
+};
 
 export const languageName = (code) => {
   const value = String(code || "").trim();

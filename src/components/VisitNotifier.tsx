@@ -90,6 +90,7 @@ const VisitNotifier = () => {
             referrer: document.referrer,
             screen: `${window.screen.width}x${window.screen.height}`,
             language: navigator.language,
+            clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
           }),
         }).catch(() => undefined);
       }
@@ -171,6 +172,7 @@ const VisitNotifier = () => {
       });
       const total = merged.reduce((sum, p) => sum + p.seconds, 0);
       const payload = {
+        clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         pages: merged.map((p) => ({ path: p.path, seconds: Math.round(p.seconds) })),
         sections: sections.current,
         actions: actions.current,
