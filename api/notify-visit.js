@@ -7,12 +7,12 @@ import {
   detailRows,
   getVisitor,
   languageName,
-  nowInLagos,
+  visitorLocalTime,
   pageName,
   readBody,
   sendEmail,
   shell,
-  TIME_ZONE_NAME,
+
 } from "./_shared.js";
 
 export default async function handler(req, res) {
@@ -29,12 +29,12 @@ export default async function handler(req, res) {
   const body = readBody(req);
   const page = clean(body.page || "/");
   const referrer = clean(body.referrer, 300) || "Direct";
-  const time = nowInLagos();
+  const localTime = visitorLocalTime(body, visitor);
 
   const rows = [
     ["Page", pageName(page)],
     ["Came from", referrer],
-    ["Device", visitor.device],
+    ["City", visitor.city],\n    ["State / Region", visitor.region],\n    ["Country", visitor.country],\n    ["Continent", visitor.continent],\n    ["Postal code (approx.)", visitor.postalCode],\n    ["Approx. coordinates", visitor.latitude && visitor.longitude ? `${visitor.latitude}, ${visitor.longitude}` : ""],\n    ["Visitor time zone", localTime.timezone],\n    ["Device", visitor.device],
     ["IP address", visitor.ip],
     ["Screen", clean(body.screen, 30)],
     ["Language", languageName(clean(body.language, 30))],
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
   const html = shell({
     badge: "New visit",
     title: "Someone just opened your portfolio",
-    subtitle: `${time} (${TIME_ZONE_NAME})`,
+    subtitle: `Visitor local time: ${localTime.value}`,
     location: visitor.location,
     blocksHtml: block(detailRows(rows), 8),
   });
@@ -53,7 +53,7 @@ export default async function handler(req, res) {
     "",
     `Location: ${visitor.location}`,
     ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
-    `Time (${TIME_ZONE_NAME}): ${time}`,
+    `Visitor local time: ${localTime.value}`,\n    `Visitor time zone: ${localTime.timezone}`,
   ].join("\n");
 
   const ok = await sendEmail({
