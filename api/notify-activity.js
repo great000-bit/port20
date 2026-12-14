@@ -8,14 +8,14 @@ import {
   escapeHtml,
   formatDuration,
   getVisitor,
-  nowInLagos,
+  visitorLocalTime,
   pageName,
   readBody,
   sectionLabel,
   sendEmail,
   shell,
   statTiles,
-  TIME_ZONE_NAME,
+
 } from "./_shared.js";
 
 const asArray = (value, max) => (Array.isArray(value) ? value.slice(0, max) : []);
@@ -45,7 +45,7 @@ export default async function handler(req, res) {
   if (!pages.length) return res.status(200).json({ ok: true, skipped: "empty" });
 
   const totalSeconds = pages.reduce((sum, p) => sum + p.seconds, 0);
-  const time = nowInLagos();
+  const localTime = visitorLocalTime(body, visitor);
 
   const pageList = pages
     .map(
@@ -104,7 +104,7 @@ export default async function handler(req, res) {
   const html = shell({
     badge: "Visit summary",
     title: "Here's what your visitor did",
-    subtitle: `${time} (${TIME_ZONE_NAME})`,
+    subtitle: `Visitor local time: ${localTime.value}`,
     location: visitor.location,
     blocksHtml: blocks,
   });
@@ -123,7 +123,7 @@ export default async function handler(req, res) {
     ...(actions.length ? ["", "Actions:", ...actions.map((a) => `- ${a}`)] : []),
     "",
     `Device: ${visitor.device}`,
-    `IP address: ${visitor.ip}`,
+    `IP address: ${visitor.ip}`,\n    `Visitor local time: ${localTime.value}`,\n    `Visitor time zone: ${localTime.timezone}`,
   ].join("\n");
 
   const ok = await sendEmail({
