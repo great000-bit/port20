@@ -81,7 +81,9 @@ const US_STATES = {
   WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
 };
 
-const CONTINENTS = { AF: "Africa", AN: "Antarctica", AS: "Asia", EU: "Europe", NA: "North America", OC: "Oceania", SA: "South America" };\n\nconst regionName = (country, code) => {
+const CONTINENTS = { AF: "Africa", AN: "Antarctica", AS: "Asia", EU: "Europe", NA: "North America", OC: "Oceania", SA: "South America" };
+
+const regionName = (country, code) => {
   if (!code) return "";
   if (country === "NG") {
     if (code === "FC") return "Federal Capital Territory";
