@@ -22,6 +22,8 @@ export default async function handler(req, res) {
   const location = getLocationDetails(body, visitor);
 
   const rows = [
+    ["Page", pageName(page)],
+    ["Came from", referrer],
     ["Location source", location.source],
     ["GPS accuracy", location.accuracy],
     ["Latitude", location.latitude],
