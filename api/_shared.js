@@ -89,8 +89,8 @@ const regionName = (country, code) => {
     if (code === "FC") return "Federal Capital Territory";
     return NG_STATES[code] ? `${NG_STATES[code]} State` : code;
   }
-  if (country === "US") return US_STATES[code] || "";
-  return /^[A-Za-z]{2,3}$/.test(code) ? "" : code;
+  if (country === "US") return US_STATES[code] || code;
+  return code;
 };
 
 const countryName = (code) => {
