@@ -94,6 +94,13 @@ export default async function handler(req, res) {
     actionHtml ? block(`${sectionLabel("What they did")}${actionHtml}`) : "",
     block(
       detailRows([
+        ["City", visitor.city],
+        ["State / Region", visitor.region],
+        ["Country", visitor.country],
+        ["Continent", visitor.continent],
+        ["Postal code (approx.)", visitor.postalCode],
+        ["Approx. coordinates", visitor.latitude && visitor.longitude ? `${visitor.latitude}, ${visitor.longitude}` : ""],
+        ["Visitor time zone", localTime.timezone],
         ["Device", visitor.device],
         ["IP address", visitor.ip],
       ]),
