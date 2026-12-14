@@ -142,8 +142,7 @@ export const getVisitor = (req) => {
 export const TIME_ZONE_NAME = "West Africa Time";
 
 export const visitorLocalTime = (body = {}, visitor = {}) => {
-  const parsed = Date.parse(clean(body.clientTimestamp, 50));
-  const date = Number.isFinite(parsed) ? new Date(parsed) : new Date();
+  const date = new Date();
   let timeZone = clean(body.clientTimezone, 80) || visitor.timezone || "Africa/Lagos";
   try {
     new Intl.DateTimeFormat("en-GB", { timeZone }).format(date);
