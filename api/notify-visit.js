@@ -1,18 +1,7 @@
 // Emails you when someone opens the portfolio.
-// Env vars (set in Vercel): RESEND_API_KEY, NOTIFY_TO_EMAIL, NOTIFY_FROM (optional)
 import {
-  BOT_PATTERN,
-  block,
-  clean,
-  detailRows,
-  getVisitor,
-  languageName,
-  visitorLocalTime,
-  pageName,
-  readBody,
-  sendEmail,
-  shell,
-
+  BOT_PATTERN, block, clean, detailRows, getLocationDetails, getVisitor,
+  languageName, visitorLocalTime, pageName, readBody, sendEmail, shell,
 } from "./_shared.js";
 
 export default async function handler(req, res) {
@@ -30,16 +19,21 @@ export default async function handler(req, res) {
   const page = clean(body.page || "/");
   const referrer = clean(body.referrer, 300) || "Direct";
   const localTime = visitorLocalTime(body, visitor);
+  const location = getLocationDetails(body, visitor);
 
   const rows = [
     ["Page", pageName(page)],
     ["Came from", referrer],
+    ["Location source", location.source],
+    ["GPS accuracy", location.accuracy],
+    ["Latitude", location.latitude],
+    ["Longitude", location.longitude],
+    ["Open map", location.mapsUrl],
     ["City", visitor.city],
     ["State / Region", visitor.region],
     ["Country", visitor.country],
     ["Continent", visitor.continent],
     ["Postal code (approx.)", visitor.postalCode],
-    ["Approx. coordinates", visitor.latitude && visitor.longitude ? `${visitor.latitude}, ${visitor.longitude}` : ""],
     ["Visitor time zone", localTime.timezone],
     ["Device", visitor.device],
     ["IP address", visitor.ip],
@@ -56,18 +50,13 @@ export default async function handler(req, res) {
   });
 
   const text = [
-    "Hey Great, someone just opened your portfolio",
-    "",
+    "Hey Great, someone just opened your portfolio", "",
     `Location: ${visitor.location}`,
     ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
     `Visitor local time: ${localTime.value}`,
     `Visitor time zone: ${localTime.timezone}`,
   ].join("\n");
 
-  const ok = await sendEmail({
-    subject: "Hey Great, someone just opened your portfolio",
-    html,
-    text,
-  });
+  const ok = await sendEmail({ subject: "Hey Great, someone just opened your portfolio", html, text });
   return res.status(200).json({ ok });
 }
