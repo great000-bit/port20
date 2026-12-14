@@ -89,7 +89,9 @@ const VisitNotifier = () => {
             page: window.location.pathname,
             referrer: document.referrer,
             screen: `${window.screen.width}x${window.screen.height}`,
-            language: navigator.language,\n            clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,\n            clientTimestamp: new Date().toISOString(),
+            language: navigator.language,
+            clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            clientTimestamp: new Date().toISOString(),
           }),
         }).catch(() => undefined);
       }
