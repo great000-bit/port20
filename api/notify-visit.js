@@ -34,7 +34,14 @@ export default async function handler(req, res) {
   const rows = [
     ["Page", pageName(page)],
     ["Came from", referrer],
-    ["City", visitor.city],\n    ["State / Region", visitor.region],\n    ["Country", visitor.country],\n    ["Continent", visitor.continent],\n    ["Postal code (approx.)", visitor.postalCode],\n    ["Approx. coordinates", visitor.latitude && visitor.longitude ? `${visitor.latitude}, ${visitor.longitude}` : ""],\n    ["Visitor time zone", localTime.timezone],\n    ["Device", visitor.device],
+    ["City", visitor.city],
+    ["State / Region", visitor.region],
+    ["Country", visitor.country],
+    ["Continent", visitor.continent],
+    ["Postal code (approx.)", visitor.postalCode],
+    ["Approx. coordinates", visitor.latitude && visitor.longitude ? `${visitor.latitude}, ${visitor.longitude}` : ""],
+    ["Visitor time zone", localTime.timezone],
+    ["Device", visitor.device],
     ["IP address", visitor.ip],
     ["Screen", clean(body.screen, 30)],
     ["Language", languageName(clean(body.language, 30))],
@@ -53,7 +60,8 @@ export default async function handler(req, res) {
     "",
     `Location: ${visitor.location}`,
     ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
-    `Visitor local time: ${localTime.value}`,\n    `Visitor time zone: ${localTime.timezone}`,
+    `Visitor local time: ${localTime.value}`,
+    `Visitor time zone: ${localTime.timezone}`,
   ].join("\n");
 
   const ok = await sendEmail({
