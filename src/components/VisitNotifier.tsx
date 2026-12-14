@@ -173,6 +173,8 @@ const VisitNotifier = () => {
       });
       const total = merged.reduce((sum, p) => sum + p.seconds, 0);
       const payload = {
+        clientTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        clientTimestamp: new Date().toISOString(),
         pages: merged.map((p) => ({ path: p.path, seconds: Math.round(p.seconds) })),
         sections: sections.current,
         actions: actions.current,
