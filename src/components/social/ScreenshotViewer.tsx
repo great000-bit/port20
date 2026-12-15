@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Maximize2, X } from "lucide-react";
 
-export type Shot = { key: string; label: string; src: string; alt: string; tall?: boolean };
+export type Shot = { key: string; label: string; src: string; alt: string; tall?: boolean; card?: boolean };
 
 function Lightbox({ shot, onClose }: { shot: Shot; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -37,7 +37,14 @@ function Lightbox({ shot, onClose }: { shot: Shot; onClose: () => void }) {
 export default function ScreenshotViewer({ label, shots }: { label: string; shots: Shot[] }) {
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState<Shot | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const shot = shots[active];
+  const panels = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    panels.current[active]?.scrollTo({ top: 0 });
+    setScrolled(false);
+  }, [active]);
 
   const onMove = (e: React.MouseEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -61,23 +68,25 @@ export default function ScreenshotViewer({ label, shots }: { label: string; shot
         ))}
       </div>
       <div className="sv-stage">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={shot.key}
-            className={`sv-scroll${shot.tall ? " tall" : ""}`}
-            initial={{ opacity: 0, y: 18, filter: "blur(7px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -10, filter: "blur(5px)" }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        {/* Every screenshot is in the page from the start (hidden until its tab is chosen), so tabs open instantly. */}
+        {shots.map((s, i) => (
+          <div
+            key={s.key}
+            ref={(el) => {
+              panels.current[i] = el;
+            }}
+            className={`sv-scroll${s.tall ? " tall" : ""}${s.card ? " card" : ""}${i === active ? " is-active" : ""}`}
+            hidden={i !== active}
+            onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 24)}
           >
-            <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" onClick={() => setZoom(shot)} />
-            <motion.span className="sv-scan" aria-hidden="true" initial={{ top: "-35%" }} animate={{ top: "135%" }} transition={{ duration: 1.2, ease: "easeInOut", delay: 0.15 }} />
-          </motion.div>
-        </AnimatePresence>
+            <img src={s.src} alt={s.alt} loading="eager" decoding="async" onClick={() => setZoom(s)} />
+            {i === active && <span className="sv-scan" aria-hidden="true" />}
+          </div>
+        ))}
         <button className="sv-zoom" onClick={() => setZoom(shot)} aria-label="Open screenshot full size">
           <Maximize2 size={14} /> Full size
         </button>
-        {shot.tall && <span className="sv-hint">Scroll to see more</span>}
+        {shot.tall && !scrolled && <span className="sv-hint">Scroll to see more</span>}
       </div>
       <figcaption>Captured straight from the account and shown at full resolution.</figcaption>
       {zoom && <Lightbox shot={zoom} onClose={() => setZoom(null)} />}

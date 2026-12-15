@@ -42,11 +42,11 @@ const instagramShots: Shot[] = [
 const threadsShots: Shot[] = [
   { key: "profile", label: "Profile", src: "/social-evidence/threads-profile.webp", alt: "Threads profile for creative_emman with 570 followers and 18.6K recent views" },
   { key: "insights", label: "Insights", src: "/social-evidence/threads-insights.webp", alt: "Threads insights showing 18.6K views, 312 interactions, 560 followers and top content", tall: true },
-  { key: "recent", label: "Recent views", src: "/social-evidence/threads-recent-views.webp", alt: "Threads recent views card showing 18.6K views for 30 days" },
+  { key: "recent", label: "Recent views", src: "/social-evidence/threads-recent-views.webp", alt: "Threads recent views card showing 18.6K views for 30 days", card: true },
 ];
 const xShots: Shot[] = [
-  { key: "profile", label: "Profile", src: "/social-evidence/x-profile.webp", alt: "X profile for the Chelsea community account Zara Elise CFC with 1.3K followers" },
   { key: "analytics", label: "Post analytics", src: "/social-evidence/x-post-analytics.webp", alt: "X post analytics showing 17,238 impressions and 491 engagements", tall: true },
+  { key: "profile", label: "Profile", src: "/social-evidence/x-profile.webp", alt: "X profile for the Chelsea community account Zara Elise CFC with 1.3K followers" },
 ];
 
 function Donut() {
@@ -151,9 +151,17 @@ export default function SocialMedia() {
         .sv-pill{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
         .sv-stage{position:relative;padding:12px 14px 6px}
         .sv-scroll{position:relative;border-radius:14px;overflow:hidden;background:#050505;border:1px solid rgba(255,255,255,.1)}
+        .sv-scroll[hidden]{display:none}
+        .sv-scroll.is-active{animation:sv-in .2s ease both}
+        @keyframes sv-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+        .sv-scroll.tall img{-webkit-mask-image:linear-gradient(#000 93%,transparent);mask-image:linear-gradient(#000 93%,transparent)}
+        .sv-scroll.card{display:grid;place-items:center;padding:clamp(18px,5vw,34px);background:radial-gradient(circle at 50% 38%,rgba(168,188,102,.14),transparent 62%),#050505}
+        .sv-scroll.card[hidden]{display:none}
+        .sv-scroll.card img{width:min(100%,430px);filter:drop-shadow(0 26px 50px rgba(0,0,0,.65))}
         .sv-scroll.tall{max-height:clamp(440px,66vh,620px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
         .sv-scroll img{display:block;width:100%;height:auto;cursor:zoom-in;image-rendering:auto}
-        .sv-scan{position:absolute;left:0;right:0;height:30%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(168,188,102,.22) 55%,rgba(255,255,255,.12) 80%,transparent);filter:blur(10px);mix-blend-mode:screen}
+        .sv-scan{position:absolute;left:0;right:0;top:-35%;height:30%;pointer-events:none;animation:sv-scan 1s ease-in-out .1s both;background:linear-gradient(180deg,transparent,rgba(168,188,102,.22) 55%,rgba(255,255,255,.12) 80%,transparent);filter:blur(10px);mix-blend-mode:screen}
+        @keyframes sv-scan{from{top:-35%}to{top:135%}}
         .sv-zoom{position:absolute;right:26px;top:24px;z-index:4;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.7);backdrop-filter:blur(10px);color:#fff;font:600 11px Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
         .sv-zoom:hover{background:#fff;color:#000}
         .sv-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;padding:6px 12px;border-radius:99px;background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.8);font:600 10px Arial,sans-serif;pointer-events:none;animation:sv-bob 2.4s ease-in-out infinite}
