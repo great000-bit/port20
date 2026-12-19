@@ -107,7 +107,7 @@ export default function SocialMedia() {
 
   return (
     <div className="sm-page">
-      <Seo custom={{ path: "/social-media", title: "Social Media Management Portfolio | Great Emman-Wori", description: "Social media management work, platform insights and client results by Great Emman-Wori.", ogType: "website" }} />
+      <Seo page="socialMedia" />
       <style>{`
         .sm-page{background:#000;color:#f5f5f5;min-height:100vh;overflow:hidden;isolation:isolate}
         .sm-page .sh-section{background:#000!important}

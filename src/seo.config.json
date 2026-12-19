@@ -12,21 +12,36 @@
       "title": "Graphics & Brand Identity Portfolio | Great Emman-Wori",
       "description": "Logos, flyers, cover photos and full brand identities by Great Emman-Wori, with clear rates in naira, dollars and rupees. Based in Port Harcourt, Nigeria.",
       "ogType": "website",
-      "crumb": "Graphics"
+      "crumb": "Graphics",
+      "image": "https://www.greatemmanwori.cv/og/og-graphics.jpg",
+      "imageAlt": "Great Emman-Wori graphics and brand identity portfolio: flyers, branding and ad designs"
     },
     "uiux": {
       "path": "/uiux",
       "crumb": "UI/UX",
       "title": "UI/UX Design Portfolio | Great Emman-Wori",
       "description": "UI/UX and product design case studies by Great Emman-Wori: e-commerce stores, marketplaces, SaaS and real estate websites, designed in Figma. Based in Port Harcourt, Nigeria.",
-      "ogType": "website"
+      "ogType": "website",
+      "image": "https://www.greatemmanwori.cv/og/og-uiux.jpg",
+      "imageAlt": "Great Emman-Wori UI/UX design portfolio: website and app case studies shown on desktop and mobile"
     },
     "motion": {
       "path": "/motion",
       "crumb": "Motion",
       "title": "Video Editing & Motion Graphics Portfolio | Great Emman-Wori",
       "description": "Short-form video editing and motion graphics by Great Emman-Wori: podcast clips, kinetic typography and social edits built for retention. Based in Port Harcourt, Nigeria.",
-      "ogType": "website"
+      "ogType": "website",
+      "image": "https://www.greatemmanwori.cv/og/og-motion.jpg",
+      "imageAlt": "Great Emman-Wori video editing and motion graphics portfolio: short-form video edits"
+    },
+    "socialMedia": {
+      "path": "/social-media",
+      "crumb": "Social Media",
+      "title": "Social Media Management Portfolio | Great Emman-Wori",
+      "description": "Social media management work, platform insights and client results by Great Emman-Wori, with real Instagram, Threads and X analytics.",
+      "ogType": "website",
+      "image": "https://www.greatemmanwori.cv/og/og-social-media.jpg",
+      "imageAlt": "Great Emman-Wori social media management portfolio: Threads views and Instagram analytics"
     },
     "notFound": {
       "path": "/",

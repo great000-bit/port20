@@ -299,6 +299,10 @@ console.log("prerender-meta: added FAQPage schema to /index.html");
 const today = new Date().toISOString().slice(0, 10);
 const imageFor = {
   "/": "/great-emman-wori-2026.png",
+  "/graphics": "/og/og-graphics.jpg",
+  "/uiux": "/og/og-uiux.jpg",
+  "/motion": "/og/og-motion.jpg",
+  "/social-media": "/og/og-social-media.jpg",
   ...Object.fromEntries(uiux.projects.map((p) => [`/uiux/${p.slug}`, p.cover])),
   ...Object.fromEntries(projects.map((p) => [`/work/${p.slug}`, p.img])),
 };
@@ -307,6 +311,7 @@ const urls = [
   ["/graphics", "0.8"],
   ["/uiux", "0.8"],
   ["/motion", "0.8"],
+  ["/social-media", "0.8"],
   ...uiux.projects.map((p) => [`/uiux/${p.slug}`, "0.7"]),
   ...projects.map((p) => [`/work/${p.slug}`, "0.7"]),
   ["/documents/great-emman-wori-cv.pdf", "0.4"],
