@@ -1,390 +1,168 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
 
-function TextReveal({ text, delay = 0, bold = false }: {
-  text: string; delay?: number; bold?: boolean;
-}) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) { setVisible(true); return; }
-    const t = setTimeout(() => setVisible(true), delay);
-    return () => clearTimeout(t);
-  }, [delay]);
+const ROLES = ["Full-Stack Developer", "UI/UX Designer", "Brand Designer", "Video Editor"];
 
-  const Tag = bold ? "strong" : "span";
+/** Splits a line into words that rise out of a mask one after another. */
+function Line({ words, start }: { words: string[]; start: number }) {
   return (
-    <Tag aria-label={text}>
-      {text.split("").map((char, i) => (
-        <span key={i} aria-hidden="true" style={{
-          display: "inline-block",
-          opacity: visible ? 1 : 0,
-          transform: visible ? "translateY(0)" : "translateY(10px)",
-          transition: visible
-            ? `opacity 0.35s ease ${i * 25 + delay}ms, transform 0.35s ease ${i * 25 + delay}ms`
-            : "none",
-          whiteSpace: char === " " ? "pre" : "normal",
-        }}>{char}</span>
+    <span className="hx-line">
+      {words.map((w, i) => (
+        <Fragment key={w + i}>
+          <span className="hx-mask">
+            <span className="hx-word" style={{ ["--i" as string]: start + i }}>
+              {w}
+            </span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
       ))}
-    </Tag>
+    </span>
+  );
+}
+
+/** Characters of the name fade in with a small blur, then a light sweeps across. */
+function NameChars({ text, start }: { text: string; start: number }) {
+  return (
+    <span className="hx-name" aria-hidden="true">
+      {text.split("").map((c, i) => (
+        <span className="hx-char" key={i} style={{ ["--c" as string]: start + i * 0.045 }}>
+          {c === " " ? "\u00a0" : c}
+        </span>
+      ))}
+    </span>
   );
 }
 
 export default function Hero() {
-  const imgRef = useRef<HTMLImageElement>(null);
+  const [role, setRole] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setRole((r) => (r + 1) % ROLES.length), 2600);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Soft light and avatar tilt that follow the pointer (desktop only).
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !window.matchMedia("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onMove = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.setProperty("--px", `${(x + 0.5) * 100}%`);
+        el.style.setProperty("--py", `${(y + 0.5) * 100}%`);
+        el.style.setProperty("--tx", `${x * 14}px`);
+        el.style.setProperty("--ty", `${y * 14}px`);
+      });
+    };
+    el.addEventListener("pointermove", onMove);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", onMove);
+    };
+  }, []);
 
   return (
-    <>
+    <section id="hero" className="hx" ref={sectionRef} aria-label="Introduction">
       <style>{`
-        /* ══ SHARED ══ */
-        .hero-section {
-          background: var(--bg);
-          position: relative;
-          overflow: hidden;
-        }
-        .hero-badge {
-          display: inline-flex; align-items: center; gap: 8px;
-          font-family: Arial, Helvetica, sans-serif;
-          font-size: 14px; font-weight: 500;
-          color: var(--fg-muted);
-          padding: 0; border: none; background: transparent;
-          letter-spacing: 0.01em;
-          margin-bottom: 32px;
-        }
-        .hero-badge-dot {
-          width: 9px; height: 9px; border-radius: 50%;
-          background: var(--badge-dot);
-          flex-shrink: 0;
-          animation: badgePulse 2.5s ease-in-out infinite;
-        }
-        @keyframes badgePulse {
-          0%,100% { opacity:1; transform:scale(1); }
-          50%      { opacity:0.45; transform:scale(0.8); }
-        }
-        .hero-title {
-          font-family: Geist, Arial, sans-serif;
-          font-weight: 400;
-          letter-spacing: -1.5px;
-          color: var(--fg);
-          margin: 0 0 24px 0;
-          overflow-wrap: normal;
-          word-break: keep-all;
-          hyphens: none;
-        }
-        .hero-title strong { font-weight: 700; }
-        .hero-subtitle {
-          font-family: Arial, Helvetica, sans-serif;
-          font-weight: 400;
-          color: var(--fg-muted);
-          margin: 0;
-          line-height: 1.65;
-        }
-        .hero-btn {
-          display: inline-flex; align-items: center; gap: 7px;
-          font-family: Arial, Helvetica, sans-serif;
-          font-weight: 500; text-decoration: none; cursor: pointer;
-          transition: all 0.2s; white-space: nowrap;
-          border-radius: 10px;
-        }
-        .hero-btn-primary {
-          background: var(--accent); color: #fff;
-          border: 1px solid var(--accent);
-        }
-        .hero-btn-primary:hover { background: var(--accent-hover); }
-        .hero-btn-secondary {
-          background: transparent; color: var(--fg-muted);
-          border: 1px solid var(--border-strong);
-        }
-        .hero-btn-secondary:hover { border-color: var(--accent); color: var(--accent-text); }
-        .hero-image {
-          object-fit: cover; object-position: center;
-          display: block;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-badge-dot { animation: none !important; }
-        }
-
-        /* ══ DESKTOP / TABLET ≥ 641px ══ */
-        @media (min-width: 641px) {
-          .hero-section {
-            min-height: 100vh;
-            padding-top: 220px;
-            padding-bottom: 120px;
-            display: block;
-          }
-          .hero-desktop-wrap {
-            width: min(calc(100% - 48px), 1280px);
-            margin-inline: auto;
-            display: grid;
-            grid-template-columns: 821px 1fr;
-            align-items: center;
-            gap: 48px;
-          }
-          .hero-desktop-content { width: 821px; max-width: 821px; }
-          .hero-title { font-size: 60px; line-height: 1.06; max-width: 821px; }
-          .hero-subtitle { font-size: 16px; line-height: 26px; max-width: 600px; }
-          .hero-badge { margin-bottom: 32px; }
-          .hero-desktop-actions {
-            display: flex; align-items: center;
-            gap: 12px; margin-top: 40px; flex-wrap: wrap;
-          }
-          .hero-btn { height: 48px; padding: 0 24px; font-size: 15px; }
-          .hero-desktop-img-wrap { display: flex; align-items: center; justify-content: center; }
-          .hero-desktop-img {
-            width: 441px; height: 441px;
-            border-radius: 999px;
-            border: 2px solid var(--accent-border);
-            animation: heroImgIn 0.7s ease both 0.3s;
-          }
-          .hero-mobile-layout { display: none; }
-          @keyframes heroImgIn {
-            from { opacity:0; transform:scale(0.96); }
-            to   { opacity:1; transform:scale(1); }
-          }
-        }
-        @media (min-width: 641px) and (max-width: 1200px) {
-          .hero-desktop-wrap { grid-template-columns: minmax(0,1fr) 360px; gap:40px; }
-          .hero-desktop-content { width:100%; max-width:680px; }
-          .hero-title { font-size:46px; }
-          .hero-desktop-img { width:340px; height:340px; }
-        }
-        @media (min-width: 641px) and (max-width: 980px) {
-          .hero-section { padding-top:140px; padding-bottom:80px; }
-          .hero-desktop-wrap { grid-template-columns:1fr; gap:40px; }
-          .hero-desktop-content { width:100%; max-width:100%; }
-          .hero-title { font-size:40px; }
-          .hero-desktop-img { width:min(55vw,300px); height:min(55vw,300px); }
-          .hero-desktop-img-wrap { order:-1; }
-        }
-
-        /* ══ MOBILE ≤ 640px - Omijeh structure ══ */
-        @media (max-width: 640px) {
-          .hero-section {
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            padding: 0;
-            overflow-y: auto;
-          }
-          .hero-desktop-wrap { display: none !important; }
-          .hero-mobile-layout {
-            display: flex !important;
-            flex-direction: column;
-            width: 100%;
-            padding: 80px 24px 40px;
-            gap: 0;
-          }
-          /* Badge - pill like reference */
-          .hero-badge {
-            display: inline-flex !important;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 14px !important;
-            border-radius: 999px !important;
-            background: rgba(255,255,255,0.06) !important;
-            border: 1px solid rgba(255,255,255,0.14) !important;
-            font-size: 11px !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.12em !important;
-            text-transform: uppercase !important;
-            color: rgba(255,255,255,0.65) !important;
-            margin-bottom: 28px !important;
-            width: fit-content;
-          }
-          [data-theme="light"] .hero-badge {
-            background: rgba(0,0,0,0.06) !important;
-            border-color: rgba(0,0,0,0.14) !important;
-            color: rgba(0,0,0,0.55) !important;
-          }
-          .hero-badge-dot {
-            width: 7px !important; height: 7px !important;
-          }
-          /* H1 - dominant name line, Omijeh scale */
-          .hero-mobile-name {
-            font-family: Geist, Arial, sans-serif;
-            font-size: clamp(42px, 12vw, 58px);
-            line-height: 1.01;
-            font-weight: 400;
-            letter-spacing: -0.04em;
-            color: var(--fg);
-            margin: 0 0 16px 0;
-            word-break: keep-all;
-            hyphens: none;
-          }
-          /* Supporting tagline - smaller, below name */
-          .hero-mobile-tagline {
-            font-family: Geist, Arial, sans-serif;
-            font-size: clamp(19px, 5.5vw, 27px);
-            line-height: 1.18;
-            font-weight: 400;
-            letter-spacing: -0.025em;
-            color: var(--fg-muted);
-            margin: 0 0 20px 0;
-            word-break: keep-all;
-            hyphens: none;
-          }
-          .hero-mobile-tagline strong {
-            font-weight: 700;
-            color: var(--fg);
-          }
-          /* Subtitle */
-          .hero-subtitle {
-            font-size: 15px !important;
-            line-height: 1.65 !important;
-            color: var(--fg-muted) !important;
-            max-width: 100% !important;
-            margin-bottom: 0 !important;
-          }
-          /* Buttons */
-          .hero-mobile-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 32px;
-            margin-bottom: 32px;
-          }
-          .hero-btn-primary {
-            height: 54px !important;
-            width: 100% !important;
-            justify-content: center !important;
-            font-size: 16px !important;
-            font-weight: 600 !important;
-            border-radius: 12px !important;
-          }
-          .hero-mobile-row {
-            display: flex;
-            gap: 10px;
-          }
-          .hero-btn-secondary {
-            flex: 1 !important;
-            height: 48px !important;
-            justify-content: center !important;
-            font-size: 14px !important;
-            border-radius: 12px !important;
-          }
-          /* Image - full rounded square card below buttons */
-          .hero-mobile-img-wrap {
-            width: min(100%, 320px);
-            margin: 0 auto;
-            border-radius: 50%;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-            aspect-ratio: 1 / 1;
-            border: 2px solid var(--accent-border);
-          }
-          .hero-mobile-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-          }
-        }
-        @media (max-width: 390px) {
-          .hero-mobile-layout { padding: 72px 18px 32px; }
-          .hero-title { font-size: 36px !important; }
-        }
-          .hero-title { font-size: 36px !important; }
-        }
-
+        .hx{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px clamp(20px,5vw,64px) 90px;background:var(--bg);--px:50%;--py:30%;--tx:0px;--ty:0px}
+        .hx-aurora{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--px) var(--py),rgba(168,188,102,.16),transparent 65%)}
+        .hx-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;animation:hx-drift 16s ease-in-out infinite alternate}
+        .hx-blob.a{width:42vw;height:42vw;left:-12vw;top:-14vw;background:rgba(95,107,31,.55)}
+        .hx-blob.b{width:34vw;height:34vw;right:-10vw;bottom:-12vw;background:rgba(95,107,31,.35);animation-delay:-6s}
+        @keyframes hx-drift{to{transform:translate(5vw,4vw) scale(1.12)}}
+        .hx-grid{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 18%,transparent 72%)}
+        .hx-inner{position:relative;z-index:2;width:100%;max-width:880px;display:flex;flex-direction:column;align-items:center;text-align:center}
+        .hx-avatar{position:relative;width:clamp(104px,14vw,136px);aspect-ratio:1;margin-bottom:clamp(22px,3.4vw,34px);transform:translate(var(--tx),var(--ty));transition:transform .25s ease-out;animation:hx-avatar .9s cubic-bezier(.22,1,.36,1) both}
+        .hx-avatar img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--bg)}
+        .hx-avatar:before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent-text),transparent 35%,var(--accent-text) 70%,transparent);animation:hx-spin 6s linear infinite}
+        .hx-avatar:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent-text);opacity:0;animation:hx-pulse 2.8s ease-out 1.2s infinite}
+        @keyframes hx-avatar{from{opacity:0;transform:scale(.6) translateY(16px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+        @keyframes hx-spin{to{transform:rotate(360deg)}}
+        @keyframes hx-pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+        .hx-title{font-family:Geist,Arial,sans-serif;font-weight:700;font-size:clamp(40px,8.2vw,86px);line-height:1.02;letter-spacing:-.045em;color:var(--fg);margin:0}
+        .hx-line{display:block}
+        .hx-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .16em;margin:-.08em -.04em -.16em}
+        .hx-word{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:left bottom;animation:hx-rise .85s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i) * 95ms + 250ms)}
+        @keyframes hx-rise{to{transform:none}}
+        .hx-name{display:inline-block;color:var(--accent-text)}
+        .hx-char{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.4em);animation:hx-char .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--c) * 1s)}
+        @keyframes hx-char{to{opacity:1;filter:none;transform:none}}
+        .hx-role{position:relative;height:1.5em;margin:clamp(18px,2.6vw,26px) 0 0;font:600 clamp(18px,2.6vw,28px)/1.5 Geist,Arial,sans-serif;color:var(--fg);overflow:hidden;min-width:min(320px,80vw);animation:hx-fade .8s ease 1.15s both}
+        .hx-role span{position:absolute;left:0;right:0;opacity:0;transform:translateY(100%);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+        .hx-role span.on{opacity:1;transform:none}
+        .hx-role span.off{opacity:0;transform:translateY(-100%)}
+        .hx-tag{margin:clamp(14px,2vw,20px) 0 0;max-width:560px;font:400 clamp(15px,1.7vw,18px)/1.65 Arial,sans-serif;color:var(--fg-muted);animation:hx-fade .9s ease 1.35s both}
+        .hx-tag br+span{display:inline}
+        .hx-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(26px,3.6vw,38px);animation:hx-fade .9s ease 1.55s both}
+        .hx-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:600 14px Arial,sans-serif;text-decoration:none;border:1px solid var(--border);color:var(--fg);transition:transform .2s,background .2s,border-color .2s}
+        .hx-btn:hover{transform:translateY(-2px);border-color:var(--accent-text)}
+        .hx-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+        .hx-btn.primary:hover{filter:brightness(1.1)}
+        @keyframes hx-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+        .hx-cue{position:absolute;left:50%;bottom:28px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%);color:var(--fg-faint);font:600 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;animation:hx-fade .9s ease 2s both}
+        .hx-cue i{width:1px;height:38px;background:linear-gradient(var(--accent-text),transparent);transform-origin:top;animation:hx-cue 1.8s ease-in-out infinite}
+        @keyframes hx-cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+        @media (max-width:640px){.hx{padding-top:104px;padding-bottom:84px}.hx-btn{padding:12px 18px;font-size:13px}}
+        @media (prefers-reduced-motion:reduce){.hx *{animation:none!important;transition:none!important}.hx-word,.hx-char{transform:none!important;opacity:1!important;filter:none!important}.hx-role span:first-child{opacity:1;transform:none}}
       `}</style>
 
-      <section id="hero" className="hero-section">
-        {/* Subtle glow - desktop */}
-        <div aria-hidden="true" style={{
-          position:"absolute", top:"10%", right:"-4%",
-          width:"38vw", height:"60vh",
-          background:"radial-gradient(ellipse, var(--accent-soft) 0%, transparent 65%)",
-          pointerEvents:"none",
-        }}/>
+      <div className="hx-aurora" aria-hidden="true" />
+      <div className="hx-blob a" aria-hidden="true" />
+      <div className="hx-blob b" aria-hidden="true" />
+      <div className="hx-grid" aria-hidden="true" />
 
-        {/* ══ DESKTOP layout ══ */}
-        <div className="hero-desktop-wrap">
-          <div className="hero-desktop-content hero-text-in" style={{animation:"heroTextIn 0.55s ease both"}}>
-            <div className="hero-badge">
-              <span className="hero-badge-dot"/>
-              Available for work
-            </div>
-            <h1 className="hero-title">
-              <TextReveal text="I'm Great Emman-Wori" delay={80}/>
-              <br/>
-              <TextReveal text="I build " delay={600}/>
-              <TextReveal text="impactful websites," delay={780} bold/>
-              <br/>
-              <TextReveal text="and digital experiences." delay={980}/>
-            </h1>
-            <p className="hero-subtitle">
-              Full-stack developer, UI/UX designer, graphics and brand designer, and video editor, creating accessible,
-              responsive, conversion-focused websites, apps and brands for businesses.
-            </p>
-            <div className="hero-desktop-actions">
-              <a href="#portfolio" className="hero-btn hero-btn-primary">View Projects <ArrowRight size={14}/></a>
-              <a href="#contact"   className="hero-btn hero-btn-secondary">Contact Me</a>
-              <a href="/documents/great-emman-wori-cv.pdf" download="Great-Emman-Wori-Full-Stack-Developer-CV.pdf" className="hero-btn hero-btn-secondary">
-                <Download size={13}/> Download CV
-              </a>
-            </div>
-          </div>
-          <div className="hero-desktop-img-wrap">
-            <img ref={imgRef} className="hero-image hero-desktop-img"
-              src="/great-emman-wori-2026.webp"
-              alt="Great Emman-Wori, Full-Stack Software Developer, UI/UX Designer and Graphic Designer"
-              width={441} height={441} loading="eager"/>
-          </div>
+      <div className="hx-inner">
+        <div className="hx-avatar">
+          <img src="/great-emman-wori-2026.webp" alt="Great Emman-Wori" width={136} height={136} loading="eager" fetchPriority="high" />
         </div>
 
-        {/* ══ MOBILE layout - Omijeh structure ══ */}
-        <div className="hero-mobile-layout">
-          {/* Text first */}
-          <div className="hero-mobile-text">
-            <div className="hero-badge">
-              <span className="hero-badge-dot"/>
-              Available for work
-            </div>
-            <p className="hero-mobile-name" role="presentation">
-              Hey, I'm Great Emman-Wori.
-            </p>
-            <p className="hero-mobile-tagline">
-              I build <strong>impactful websites,</strong><br/>
-              and digital experiences.
-            </p>
-            <p className="hero-subtitle">
-              Full-stack developer, UI/UX designer, graphics and brand designer, and video editor, creating accessible,
-              responsive, conversion-focused websites, apps and brands for businesses.
-            </p>
-            <div className="hero-mobile-actions">
-              <a href="#portfolio" className="hero-btn hero-btn-primary">
-                View Projects <ArrowRight size={14}/>
-              </a>
-              <div className="hero-mobile-row">
-                <a href="#contact" className="hero-btn hero-btn-secondary">Contact Me</a>
-                <a href="/documents/great-emman-wori-cv.pdf" download="Great-Emman-Wori-Full-Stack-Developer-CV.pdf" className="hero-btn hero-btn-secondary">
-                  <Download size={13}/> CV
-                </a>
-              </div>
-            </div>
-          </div>
+        <h1 className="hx-title" aria-label="Hey, I'm Great Emman-Wori.">
+          <span aria-hidden="true">
+            <Line words={["Hey,", "I'm"]} start={0} />
+            <span className="hx-line">
+              <NameChars text="Great Emman-Wori." start={0.55} />
+            </span>
+          </span>
+        </h1>
 
-          {/* Image card - full, rounded, below buttons like Omijeh */}
-          <div className="hero-mobile-img-wrap">
-            <img
-              className="hero-mobile-img"
-              src="/great-emman-wori-2026.webp"
-              alt="Great Emman-Wori, Fullstack Website Developer"
-              width={600} height={600}
-              loading="eager"
-            />
-          </div>
+        <div className="hx-role" aria-live="polite">
+          {ROLES.map((r, i) => (
+            <span key={r} className={i === role ? "on" : i === (role + ROLES.length - 1) % ROLES.length ? "off" : ""}>
+              {r}
+            </span>
+          ))}
         </div>
-      </section>
 
-      <style>{`
-        @keyframes heroTextIn {
-          from { opacity:0; transform:translateY(16px); }
-          to   { opacity:1; transform:translateY(0); }
-        }
-      `}</style>
-    </>
+        <p className="hx-tag">
+          Crafting fast websites, sharp interfaces and brands that sell.
+          <br />
+          <span>Student by day, builder by night.</span>
+        </p>
+
+        <div className="hx-actions">
+          <a href="#works" className="hx-btn primary">
+            View Work <ArrowRight size={14} />
+          </a>
+          <a href="#contact" className="hx-btn">
+            Contact Me
+          </a>
+          <a href="/documents/great-emman-wori-cv.pdf" download="Great-Emman-Wori-Full-Stack-Developer-CV.pdf" className="hx-btn">
+            <Download size={13} /> Download CV
+          </a>
+        </div>
+      </div>
+
+      <div className="hx-cue" aria-hidden="true">
+        Scroll
+        <i />
+      </div>
+    </section>
   );
 }

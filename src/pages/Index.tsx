@@ -1,5 +1,7 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import WorksMarquee from "../components/WorksMarquee";
+import AboutImages from "../components/AboutImages";
 import TechStack from "../components/TechStack";
 import About from "../components/About";
 import Services from "../components/Services";
@@ -33,8 +35,10 @@ export default function Index() {
       <Navbar />
       <main id="main">
         <Hero />
-        <TechStack />
+        <WorksMarquee />
         <About />
+        <AboutImages />
+        <TechStack />
         <Services />
         <Portfolio />
         <Experience />

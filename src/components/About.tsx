@@ -207,6 +207,10 @@ export default function About() {
           .about-stats { grid-template-columns: 1fr 1fr; }
         }
 
+        /* Editorial single column */
+        .about-grid { display: block !important; max-width: 900px; }
+        .about-body p { font-size: clamp(18px, 2.1vw, 24px) !important; line-height: 1.6 !important; letter-spacing: -0.01em; }
+
         /* Responsive */
         @media (max-width: 960px) {
           .about-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -217,7 +221,7 @@ export default function About() {
       <div className="about-wrap">
         {/* Eyebrow + heading */}
         <div data-aos="fade-up">
-          <h2 className="about-heading">Founder Story</h2>
+          <h2 className="about-heading">About</h2>
         </div>
 
         <div className="about-grid">
@@ -277,23 +281,6 @@ export default function About() {
             </div>
           </div>
 
-          {/* RIGHT - photo only */}
-          <div className="about-right" data-aos="fade-up" data-aos-delay="160">
-            <div className="about-photo-wrap">
-              <img
-                src="/great-emman-wori-2026.webp"
-                alt="Great Emman-Wori, Founder of Creative Emman Limited"
-                className="about-photo"
-                loading="lazy"
-                width={400}
-                height={400}
-              />
-              <div className="about-photo-caption">
-                <span className="about-photo-name">Great Emman-Wori</span>
-                <span className="about-photo-handle">@creative_emman</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
