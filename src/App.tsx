@@ -27,7 +27,7 @@ const queryClient = new QueryClient();
 
 const CvRedirect = () => {
   useEffect(() => {
-    window.location.replace("/documents/great-emman-wori-cv.pdf");
+    window.location.replace("/social-media-cv.html");
   }, []);
 
   return null;
