@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import CountUp from "../components/social/CountUp";
 import ScreenshotViewer, { type Shot } from "../components/social/ScreenshotViewer";
 import {
@@ -17,6 +18,30 @@ const rise = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
 };
 
+const pricingPackages = [
+  {
+    name: "Starter",
+    price: "₦250,000",
+    description: "For small businesses and startups looking to establish a consistent social media presence.",
+    cta: "Get Started",
+    deliverables: ["Social media account management", "8 social media posts monthly", "8 story updates monthly", "Content planning and scheduling", "Basic graphic design", "Monthly performance report"],
+  },
+  {
+    name: "Growth",
+    price: "₦500,000",
+    description: "For businesses looking to increase engagement, improve visibility and build a stronger online presence.",
+    cta: "Choose Growth",
+    recommended: true,
+    deliverables: ["Management of up to 2 social media platforms", "12 to 16 social media posts monthly", "Regular story updates", "Content strategy and calendar", "Graphic design", "Short-form video editing", "Community engagement", "Monthly analytics and performance reporting"],
+  },
+  {
+    name: "Premium",
+    price: "₦750,000",
+    description: "For established businesses and brands seeking comprehensive social media management and consistent growth.",
+    cta: "Let’s Discuss",
+    deliverables: ["Management of up to 3 social media platforms", "20 to 24 social media posts monthly", "Regular stories and reels", "Advanced content strategy", "Professional graphic design", "Video editing", "Community management", "Audience engagement and growth strategy", "Monthly performance reports", "Strategy review and optimisation"],
+  },
+];
 const stripStats = [
   { value: "18.6K", label: "Threads views", note: "30 days, Nov 11 to Dec 10" },
   { value: "17,238", label: "X impressions", note: "One featured client post" },
@@ -103,6 +128,7 @@ function MetricTile({ value, label, note }: { value: string; label: string; note
 }
 
 export default function SocialMedia() {
+  const [selectedPackage, setSelectedPackage] = useState<string | undefined>();
   const xEngagementRate = ((491 / 17238) * 100).toFixed(1);
 
   return (
@@ -183,6 +209,27 @@ export default function SocialMedia() {
         .sm-cv-download{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(168,188,102,.16);color:#fff;text-decoration:none;font:600 12px Arial,sans-serif;transition:transform .25s,border-color .25s,background .25s}
         .sm-cv-download:hover{transform:translateY(-2px);border-color:rgba(168,188,102,.6);background:rgba(168,188,102,.24)}
         @media(max-width:600px){.sm-cv-card{align-items:flex-start;flex-direction:column;gap:20px}.sm-cv-download{width:100%}}
+        .sm-pricing-head{max-width:700px;margin:0 0 30px}
+        .sm-pricing-kicker{display:block;margin-bottom:10px;color:var(--accent-text);font:600 10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+        .sm-pricing-head h2{margin:0 0 10px;color:#fff;font:650 clamp(28px,4vw,40px)/1.12 Geist,Arial,sans-serif;letter-spacing:-.045em}
+        .sm-pricing-head p{margin:0;color:rgba(255,255,255,.68);font:13px/1.75 Arial,sans-serif}
+        .sm-pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+        .sm-price-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:24px 21px 21px;border:1px solid rgba(255,255,255,.14);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.018));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 20px 48px rgba(0,0,0,.42);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:transform .35s,border-color .35s,box-shadow .35s}
+        .sm-price-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 26px 58px rgba(0,0,0,.55)}
+        .sm-price-card.recommended{border-color:rgba(168,188,102,.42)}
+        .sm-price-recommended{align-self:flex-start;margin:-3px 0 14px;padding:5px 9px;border:1px solid rgba(168,188,102,.35);border-radius:99px;background:rgba(168,188,102,.1);color:var(--accent-text);font:600 9px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+        .sm-price-name{margin:0;color:#fff;font:650 19px/1.2 Geist,Arial,sans-serif;letter-spacing:-.025em}
+        .sm-price-amount{display:block;margin:13px 0 10px;color:#fff;font:650 clamp(27px,3vw,34px)/1 Geist,Arial,sans-serif;letter-spacing:-.055em;white-space:nowrap}
+        .sm-price-description{min-height:64px;margin:0 0 18px;color:rgba(255,255,255,.65);font:12px/1.65 Arial,sans-serif}
+        .sm-price-divider{height:1px;margin:0 0 17px;background:rgba(255,255,255,.11)}
+        .sm-price-list{display:grid;gap:11px;margin:0 0 24px;padding:0;list-style:none}
+        .sm-price-list li{display:flex;gap:9px;align-items:flex-start;color:rgba(255,255,255,.76);font:12px/1.5 Arial,sans-serif}
+        .sm-price-check{flex:none;margin-top:1px;color:var(--accent-text);font-size:13px;line-height:1}
+        .sm-price-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:45px;margin-top:auto;padding:11px 14px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;text-align:center;font:600 12px Arial,sans-serif;transition:background .25s,border-color .25s,transform .25s}
+        .sm-price-cta:hover{transform:translateY(-2px);border-color:rgba(168,188,102,.55);background:rgba(168,188,102,.16)}
+        .sm-price-card.recommended .sm-price-cta{border-color:rgba(168,188,102,.42);background:rgba(168,188,102,.13)}
+        @media(max-width:900px){.sm-pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:600px){.sm-pricing-grid{grid-template-columns:1fr}.sm-price-card{padding:22px 19px}.sm-price-description{min-height:0}.sm-price-amount{font-size:32px}}
         .sm-page .cu{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
         .sm-strip-wrap{padding:6px 0 0}
         .sm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -361,7 +408,35 @@ export default function SocialMedia() {
           </div>
         </section>
 
-        <Contact heading="Let's talk." sub="For social media management enquiries and project collaborations, get in touch." />
+        <section className="sm-section sm-pricing-section" aria-labelledby="sm-pricing-title" id="packages">
+          <div className="sm-wrap">
+            <motion.div className="sm-pricing-head" variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
+              <span className="sm-pricing-kicker">Work with me</span>
+              <h2 id="sm-pricing-title">Social Media Management Packages</h2>
+              <p>Choose the level of support that fits your brand’s goals and the way you want to show up online.</p>
+            </motion.div>
+            <motion.div className="sm-pricing-grid" variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.12 }}>
+              {pricingPackages.map((pkg) => (
+                <motion.article className={`sm-price-card${pkg.recommended ? " recommended" : ""}`} variants={rise} key={pkg.name}>
+                  {pkg.recommended && <span className="sm-price-recommended">Recommended</span>}
+                  <h3 className="sm-price-name">{pkg.name}</h3>
+                  <strong className="sm-price-amount">{pkg.price}</strong>
+                  <p className="sm-price-description">{pkg.description}</p>
+                  <div className="sm-price-divider" />
+                  <ul className="sm-price-list">
+                    {pkg.deliverables.map((item) => (
+                      <li key={item}><span className="sm-price-check" aria-hidden="true">✓</span><span>{item}</span></li>
+                    ))}
+                  </ul>
+                  <a className="sm-price-cta" href="#contact" onClick={() => setSelectedPackage(`${pkg.name} package — ${pkg.price}`)} aria-label={`${pkg.cta} — ${pkg.name} package at ${pkg.price}`}>
+                    {pkg.cta} <ArrowUpRight size={15} />
+                  </a>
+                </motion.article>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+        <Contact heading="Let's talk." sub="For social media management enquiries and project collaborations, get in touch." selectedPackage={selectedPackage} />
       </main>
       <Footer />
     </div>
