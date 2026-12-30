@@ -174,6 +174,15 @@ export default function SocialMedia() {
         .sv-lightbox-scroll{width:min(720px,100%);max-height:calc(100dvh - 110px);overflow-y:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:#050505}
         .sv-lightbox-scroll img{display:block;width:100%;height:auto}
         .sv-lightbox-cap{margin:0;color:rgba(255,255,255,.6);font:11px Arial,sans-serif}
+        .sm-cv-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(24px,4vw,38px);border:1px solid rgba(255,255,255,.16);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 58%,rgba(168,188,102,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.45);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+        .sm-cv-copy{max-width:650px}
+        .sm-cv-kicker{display:block;margin-bottom:10px;color:var(--accent-text);font:600 10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+        .sm-cv-card h2{margin:0 0 10px;color:#fff;font:650 clamp(22px,3vw,30px)/1.15 Geist,Arial,sans-serif;letter-spacing:-.04em}
+        .sm-cv-card p{margin:0;color:rgba(255,255,255,.68);font:13px/1.7 Arial,sans-serif}
+        .sm-cv-meta{display:block;margin-top:12px;color:rgba(255,255,255,.4);font:10px Arial,sans-serif}
+        .sm-cv-download{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;padding:13px 18px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(168,188,102,.16);color:#fff;text-decoration:none;font:600 12px Arial,sans-serif;transition:transform .25s,border-color .25s,background .25s}
+        .sm-cv-download:hover{transform:translateY(-2px);border-color:rgba(168,188,102,.6);background:rgba(168,188,102,.24)}
+        @media(max-width:600px){.sm-cv-card{align-items:flex-start;flex-direction:column;gap:20px}.sm-cv-download{width:100%}}
         .sm-page .cu{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important}
         .sm-strip-wrap{padding:6px 0 0}
         .sm-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -333,6 +342,22 @@ export default function SocialMedia() {
               </div>
               <motion.div variants={rise}><ScreenshotViewer label="X" shots={xShots} /></motion.div>
             </motion.article>
+          </div>
+        </section>
+
+        <section className="sm-section sm-cv-section" aria-labelledby="sm-cv-title">
+          <div className="sm-wrap">
+            <div className="sm-cv-card">
+              <div className="sm-cv-copy">
+                <span className="sm-cv-kicker">Professional profile</span>
+                <h2 id="sm-cv-title">Social Media Manager CV</h2>
+                <p>A focused overview of my social media management experience, content work, platform insights and digital marketing skills.</p>
+                <span className="sm-cv-meta">ATS-friendly PDF · Updated December 2026</span>
+              </div>
+              <a className="sm-cv-download" href="/cv" aria-label="Download Great Emman-Wori's Social Media Manager CV">
+                Download CV <ArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         </section>
 
