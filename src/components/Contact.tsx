@@ -62,14 +62,16 @@ const SOCIALS = [
 const ROLES = ["client","collaborator","other"] as const;
 type Role = typeof ROLES[number];
 
-type ContactProps = { eyebrow?: string; heading?: string; sub?: string };
+type ContactProps = { eyebrow?: string; heading?: string; sub?: string; selectedPackage?: string };
 
 export default function Contact({
   heading = "Let's Build.",
   sub = "Clients, collaborators and creative partners, reach out.",
+  selectedPackage,
 }: ContactProps = {}) {
   const [state, handleSubmit, resetSubmission] = useForm<ContactFormFields>(PORTFOLIO_FORM_KEY);
   const [role, setRole] = useState<Role | null>(null);
+  const [message, setMessage] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [successOpen, setSuccessOpen] = useState(false);
@@ -79,9 +81,15 @@ export default function Contact({
   const restoreSubmitFocusRef = useRef(false);
 
   useEffect(() => {
+    if (!selectedPackage) return;
+    setMessage(`Hello, I’m interested in the ${selectedPackage}. Please share the next steps.`);
+  }, [selectedPackage]);
+
+  useEffect(() => {
     if (!state.succeeded) return;
 
     formRef.current?.reset();
+    setMessage("");
     setRole(null);
     setFieldErrors({});
     setSuccessOpen(true);
@@ -384,11 +392,12 @@ export default function Contact({
               <div className="form-field">
                 <label className="form-label" htmlFor="message">Message</label>
                 <textarea id="message" name="message" required rows={5}
+                  value={message}
                   placeholder="Tell me about your project..."
                   aria-invalid={Boolean(fieldErrors.message || state.errors?.getFieldErrors("message").length)}
                   aria-describedby={fieldErrors.message ? "message-error" : undefined}
                   style={{...iStyle("message") as React.CSSProperties, resize:"none"}}
-                  onChange={() => clearFieldError("message")}
+                  onChange={event => { setMessage(event.target.value); clearFieldError("message"); }}
                   onFocus={() => setFocused("message")} onBlur={() => setFocused(null)}/>
                 {fieldErrors.message && <span id="message-error" className="form-error" role="alert">{fieldErrors.message}</span>}
                 <ValidationError errors={state.errors} field="message" className="form-error" role="alert" />
