@@ -392,22 +392,6 @@ export default function SocialMedia() {
           </div>
         </section>
 
-        <section className="sm-section sm-cv-section" aria-labelledby="sm-cv-title">
-          <div className="sm-wrap">
-            <div className="sm-cv-card">
-              <div className="sm-cv-copy">
-                <span className="sm-cv-kicker">Professional profile</span>
-                <h2 id="sm-cv-title">Social Media Manager CV</h2>
-                <p>A focused overview of my social media management experience, content work, platform insights and digital marketing skills.</p>
-                <span className="sm-cv-meta">ATS-friendly CV · Print or save as PDF</span>
-              </div>
-              <a className="sm-cv-download" href="/cv" aria-label="Download Great Emman-Wori's Social Media Manager CV">
-                View CV <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-        </section>
-
         <section className="sm-section sm-pricing-section" aria-labelledby="sm-pricing-title" id="packages">
           <div className="sm-wrap">
             <motion.div className="sm-pricing-head" variants={rise} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }}>
@@ -436,6 +420,22 @@ export default function SocialMedia() {
             </motion.div>
           </div>
         </section>
+        <section className="sm-section sm-cv-section" aria-labelledby="sm-cv-title">
+          <div className="sm-wrap">
+            <div className="sm-cv-card">
+              <div className="sm-cv-copy">
+                <span className="sm-cv-kicker">Professional profile</span>
+                <h2 id="sm-cv-title">Social Media Manager CV</h2>
+                <p>A focused overview of my social media management experience, content work, platform insights and digital marketing skills.</p>
+                <span className="sm-cv-meta">ATS-friendly CV · Print or save as PDF</span>
+              </div>
+              <a className="sm-cv-download" href="/cv" aria-label="Download Great Emman-Wori's Social Media Manager CV">
+                View CV <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <Contact heading="Let's talk." sub="For social media management enquiries and project collaborations, get in touch." selectedPackage={selectedPackage} />
       </main>
       <Footer />
