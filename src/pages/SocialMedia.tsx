@@ -352,10 +352,10 @@ export default function SocialMedia() {
                 <span className="sm-cv-kicker">Professional profile</span>
                 <h2 id="sm-cv-title">Social Media Manager CV</h2>
                 <p>A focused overview of my social media management experience, content work, platform insights and digital marketing skills.</p>
-                <span className="sm-cv-meta">ATS-friendly PDF · Updated December 2026</span>
+                <span className="sm-cv-meta">ATS-friendly CV · Print or save as PDF</span>
               </div>
               <a className="sm-cv-download" href="/cv" aria-label="Download Great Emman-Wori's Social Media Manager CV">
-                Download CV <ArrowUpRight size={16} />
+                View CV <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
